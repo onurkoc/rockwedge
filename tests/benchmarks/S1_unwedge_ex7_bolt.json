@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "name": "UnWedge Theory Manual (Rocscience 2025), Kap. 7: wie G1, Anker 10 t senkrecht durch die Keilmitte",
+    "units": "SI"
+  },
+  "axis": {
+    "trend": 0,
+    "plunge": 0
+  },
+  "section": [
+    [
+      -1.5,
+      0
+    ],
+    [
+      1.5,
+      0
+    ],
+    [
+      1.5,
+      3
+    ],
+    [
+      -1.5,
+      3
+    ]
+  ],
+  "joints": [
+    {
+      "id": "J1",
+      "dip": 45,
+      "dipDirection": 0,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J2",
+      "dip": 45,
+      "dipDirection": 60,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J3",
+      "dip": 45,
+      "dipDirection": 300,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    }
+  ],
+  "rock": {
+    "unitWeight": 26.487
+  },
+  "supports": {
+    "boltEfficiency": "cosine",
+    "bolts": [
+      {
+        "id": "B1",
+        "collar": [
+          0,
+          3
+        ],
+        "direction": "normal",
+        "length": 5,
+        "capacity": 98.1
+      }
+    ]
+  },
+  "analysis": {
+    "mode": "characteristic",
+    "arcMaxAngle": 1,
+    "minVolume": 0.001
+  },
+  "expected": {
+    "warnings": [],
+    "source": "Referenzrechnung Claude (docs/verification/ref_1a.mjs, ref_1b.mjs), 19.11.2026",
+    "crossCheck": "UnWedge Theory Manual 2025, Kap. 7.3: FS Fallen 0.776, ohne Sicherung 0.700, mit Sicherung 0.933, Wirkungsgrad 0.7071",
+    "wedges": [
+      {
+        "code": "000",
+        "status": "unbounded"
+      },
+      {
+        "code": "001",
+        "status": "none"
+      },
+      {
+        "code": "010",
+        "status": "none"
+      },
+      {
+        "code": "011",
+        "status": "wedge",
+        "zone": "roof",
+        "belowMinimum": false,
+        "volume": 3.375,
+        "weight": 89.393625,
+        "jointAreas": [
+          5.511352,
+          5.511352,
+          5.511352
+        ],
+        "excavationArea": 3.897114,
+        "excavationPerimeter": 9,
+        "apexDistance": 2.598076,
+        "apexLocal": [
+          0,
+          5.598076
+        ]
+      },
+      {
+        "code": "100",
+        "status": "wedge",
+        "zone": "floor",
+        "belowMinimum": false,
+        "volume": 3.375,
+        "weight": 89.393625,
+        "jointAreas": [
+          5.511352,
+          5.511352,
+          5.511352
+        ],
+        "excavationArea": 3.897114,
+        "excavationPerimeter": 9,
+        "apexDistance": 2.598076,
+        "apexLocal": [
+          0,
+          -2.598076
+        ]
+      },
+      {
+        "code": "101",
+        "status": "none"
+      },
+      {
+        "code": "110",
+        "status": "none"
+      },
+      {
+        "code": "111",
+        "status": "unbounded"
+      }
+    ],
+    "statics": [
+      {
+        "code": "011",
+        "mode": "plane",
+        "planes": [
+          1
+        ],
+        "FS": 0.932839,
+        "FSfalling": 0.775975,
+        "FSunsupported": 0.700208,
+        "FSsupported": 0.932839,
+        "bolts": [
+          {
+            "id": "B1",
+            "effective": true,
+            "eta": 0.707107,
+            "force": 69.367175
+          }
+        ]
+      },
+      {
+        "code": "100",
+        "mode": "stable",
+        "planes": [],
+        "FS": null,
+        "bolts": [
+          {
+            "id": "B1",
+            "effective": false,
+            "eta": 0,
+            "force": 0
+          }
+        ]
+      }
+    ],
+    "literature": {
+      "FS": {
+        "011": {
+          "FSfalling": 0.776,
+          "FSunsupported": 0.7,
+          "FSsupported": 0.933
+        }
+      },
+      "toleranceFS": 0.0006
+    }
+  }
+}

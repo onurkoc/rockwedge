@@ -1,0 +1,18 @@
+Three.js (unmodified files, order 9, SPEC_ETAPPE2B 2)
+version: 0.187.0
+source: https://registry.npmjs.org/three/-/three-0.187.0.tgz
+registry: https://registry.npmjs.org/three/0.187.0 (dist-tags.latest)
+sha512: sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==
+sha512-checked: yes (SHA-512 of the downloaded package equals dist.integrity)
+date: 2026-11-19
+files (from the package):
+  three.module.js   <- package/build/three.module.js
+  three.core.js     <- package/build/three.core.js
+  OrbitControls.js  <- package/examples/jsm/controls/OrbitControls.js
+  LICENSE           <- package/LICENSE (MIT)
+note: version 0.187.0 does not contain build/three.module.min.js nor build/three.core.min.js; the unminified build files are used, unchanged.
+sha256 of each file:
+  104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341  three.module.js
+  613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578  three.core.js
+  e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c  OrbitControls.js
+  8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc  LICENSE

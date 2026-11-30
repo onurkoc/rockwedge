@@ -1,0 +1,257 @@
+{
+  "meta": {
+    "name": "Hoek (2007) Practical Rock Engineering, Kap. Structurally controlled instability in tunnels, Rampe 7 m",
+    "units": "SI"
+  },
+  "axis": {
+    "trend": 180,
+    "plunge": 15
+  },
+  "section": [
+    [
+      -3.5,
+      0
+    ],
+    [
+      3.5,
+      0
+    ],
+    [
+      3.5,
+      3.2,
+      1
+    ],
+    [
+      -3.5,
+      3.2
+    ]
+  ],
+  "joints": [
+    {
+      "id": "J1",
+      "dip": 70,
+      "dipDirection": 36,
+      "friction": 30,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J2",
+      "dip": 85,
+      "dipDirection": 144,
+      "friction": 30,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J3",
+      "dip": 55,
+      "dipDirection": 262,
+      "friction": 30,
+      "cohesion": 0,
+      "waterPressure": 0
+    }
+  ],
+  "rock": {
+    "unitWeight": 26.487
+  },
+  "analysis": {
+    "mode": "characteristic",
+    "arcMaxAngle": 1,
+    "minVolume": 0.001
+  },
+  "expected": {
+    "warnings": [],
+    "source": "Referenzrechnung Claude (docs/verification/ref_1a.mjs, ref_1b.mjs), 19.11.2026",
+    "crossCheck": "Hoek 2007, Kap. 14 S. 2-4 (PDF-Seiten 90-92), Gewichte in t, Raumlast 2.7 t/m3 angenommen; phi = 30 Grad, c = 0",
+    "wedges": [
+      {
+        "code": "000",
+        "status": "wedge",
+        "zone": "floor",
+        "belowMinimum": false,
+        "volume": 67.356096,
+        "weight": 1784.060913,
+        "jointAreas": [
+          24.263452,
+          28.284791,
+          36.938445
+        ],
+        "excavationArea": 33.077895,
+        "excavationPerimeter": 26.547812,
+        "apexDistance": 6.108862,
+        "apexLocal": [
+          1.177566,
+          -6.108862
+        ]
+      },
+      {
+        "code": "001",
+        "status": "wedge",
+        "zone": "right",
+        "belowMinimum": false,
+        "volume": 1.907392,
+        "weight": 50.521086,
+        "jointAreas": [
+          2.882744,
+          2.955192,
+          3.604297
+        ],
+        "excavationArea": 6.38228,
+        "excavationPerimeter": 13.69911,
+        "apexDistance": 1.051444,
+        "apexLocal": [
+          4.551444,
+          2.765688
+        ]
+      },
+      {
+        "code": "010",
+        "status": "unbounded"
+      },
+      {
+        "code": "011",
+        "status": "wedge",
+        "zone": "upperRight",
+        "belowMinimum": true,
+        "volume": 0.000001,
+        "weight": 0.000014,
+        "jointAreas": [
+          0.000036,
+          0.00004,
+          0.001565
+        ],
+        "excavationArea": 0.001566,
+        "excavationPerimeter": 0.272198,
+        "apexDistance": 0.00099,
+        "apexLocal": [
+          2.831851,
+          5.258519
+        ]
+      },
+      {
+        "code": "100",
+        "status": "none"
+      },
+      {
+        "code": "101",
+        "status": "unbounded"
+      },
+      {
+        "code": "110",
+        "status": "wedge",
+        "zone": "left",
+        "belowMinimum": false,
+        "volume": 1.231126,
+        "weight": 32.608828,
+        "jointAreas": [
+          2.229575,
+          2.342669,
+          1.6624
+        ],
+        "excavationArea": 3.952728,
+        "excavationPerimeter": 11.203102,
+        "apexDistance": 0.941857,
+        "apexLocal": [
+          -4.441857,
+          1.365375
+        ]
+      },
+      {
+        "code": "111",
+        "status": "wedge",
+        "zone": "roof",
+        "belowMinimum": false,
+        "volume": 16.403654,
+        "weight": 434.483591,
+        "jointAreas": [
+          10.021048,
+          11.864503,
+          18.856795
+        ],
+        "excavationArea": 17.254768,
+        "excavationPerimeter": 23.449676,
+        "apexDistance": 3.690239,
+        "apexLocal": [
+          -1.039593,
+          10.314592
+        ]
+      }
+    ],
+    "statics": [
+      {
+        "code": "000",
+        "mode": "stable",
+        "planes": [],
+        "FS": null
+      },
+      {
+        "code": "001",
+        "mode": "twoPlanes",
+        "planes": [
+          1,
+          2
+        ],
+        "FS": 0.362961,
+        "FSfalling": 0,
+        "FSunsupported": 0.362961,
+        "FSsupported": 0.362961
+      },
+      {
+        "code": "011",
+        "mode": "plane",
+        "planes": [
+          1
+        ],
+        "FS": 0.210138,
+        "FSfalling": 0,
+        "FSunsupported": 0.210138,
+        "FSsupported": 0.210138
+      },
+      {
+        "code": "110",
+        "mode": "plane",
+        "planes": [
+          3
+        ],
+        "FS": 0.404265,
+        "FSfalling": 0,
+        "FSunsupported": 0.404265,
+        "FSsupported": 0.404265
+      },
+      {
+        "code": "111",
+        "mode": "falling",
+        "planes": [],
+        "FS": 0,
+        "FSfalling": 0,
+        "FSunsupported": 0,
+        "FSsupported": 0
+      }
+    ],
+    "literature": {
+      "unit": "t",
+      "g": 9.81,
+      "tolerance": 0.02,
+      "note": "Gewichte aus Hoek 2007 Fig. 2 (PDF-Seite 92); die Tabelle derselben Seite nennt fuer den linken Keil 3.6 t. FS aus Tabelle und Fig. 2 (0.36 bzw. 0.37 rechts, 0.40 links)",
+      "weights": {
+        "110": 3.3,
+        "111": 44.4,
+        "001": 5.2,
+        "000": 181
+      },
+      "FS": {
+        "110": {
+          "FS": 0.4
+        },
+        "111": {
+          "FS": 0
+        },
+        "001": {
+          "FS": 0.365
+        }
+      },
+      "toleranceFS": 0.01
+    }
+  }
+}

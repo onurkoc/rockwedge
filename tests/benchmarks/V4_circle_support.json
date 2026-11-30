@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "name": "Vergleichsfall V4: wie V1, Ausbaudruck 50 kPa passiv am ganzen Umfang, Anker im Firstscheitel senkrecht, 4 m, 100 kN",
+    "units": "SI"
+  },
+  "axis": {
+    "trend": 10,
+    "plunge": 0
+  },
+  "section": [
+    [
+      5,
+      0,
+      1
+    ],
+    [
+      -5,
+      0,
+      1
+    ]
+  ],
+  "joints": [
+    {
+      "id": "J1",
+      "dip": 65,
+      "dipDirection": 30,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J2",
+      "dip": 70,
+      "dipDirection": 150,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J3",
+      "dip": 40,
+      "dipDirection": 270,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    }
+  ],
+  "rock": {
+    "unitWeight": 26
+  },
+  "supports": {
+    "boltEfficiency": "cosine",
+    "pressure": {
+      "p": 50,
+      "mode": "passive"
+    },
+    "bolts": [
+      {
+        "id": "B1",
+        "collar": [
+          0,
+          5
+        ],
+        "direction": "normal",
+        "length": 4,
+        "capacity": 100
+      }
+    ]
+  },
+  "analysis": {
+    "mode": "characteristic",
+    "arcMaxAngle": 1,
+    "minVolume": 0.001
+  },
+  "expected": {
+    "warnings": [],
+    "source": "Referenzrechnung Claude (docs/verification/ref_1a.mjs, ref_1b.mjs), 19.11.2026",
+    "crossCheck": "Vergleichsprogramm (Onur), ausstehend",
+    "wedges": [
+      {
+        "code": "000",
+        "status": "wedge",
+        "zone": "floor",
+        "belowMinimum": false,
+        "volume": 5.686461,
+        "weight": 147.847983,
+        "jointAreas": [
+          5.5434,
+          5.28895,
+          8.186872
+        ],
+        "excavationArea": 10.766802,
+        "excavationPerimeter": 20.232706,
+        "apexDistance": 1.886331,
+        "apexLocal": [
+          -0.915779,
+          -6.824997
+        ]
+      },
+      {
+        "code": "001",
+        "status": "wedge",
+        "zone": "left",
+        "belowMinimum": false,
+        "volume": 4.54072,
+        "weight": 118.058715,
+        "jointAreas": [
+          3.856851,
+          5.660571,
+          7.07811
+        ],
+        "excavationArea": 9.560646,
+        "excavationPerimeter": 19.921923,
+        "apexDistance": 1.695313,
+        "apexLocal": [
+          -6.687383,
+          0.32335
+        ]
+      },
+      {
+        "code": "010",
+        "status": "wedge",
+        "zone": "lowerRight",
+        "belowMinimum": true,
+        "volume": 0.000255,
+        "weight": 0.006635,
+        "jointAreas": [
+          0.003055,
+          0.003564,
+          0.046297
+        ],
+        "excavationArea": 0.046857,
+        "excavationPerimeter": 2.08092,
+        "apexDistance": 0.018213,
+        "apexLocal": [
+          3.26977,
+          -3.806489
+        ]
+      },
+      {
+        "code": "011",
+        "status": "unbounded"
+      },
+      {
+        "code": "100",
+        "status": "unbounded"
+      },
+      {
+        "code": "101",
+        "status": "wedge",
+        "zone": "upperLeft",
+        "belowMinimum": true,
+        "volume": 0.000255,
+        "weight": 0.006635,
+        "jointAreas": [
+          0.003055,
+          0.003564,
+          0.046297
+        ],
+        "excavationArea": 0.046857,
+        "excavationPerimeter": 2.08092,
+        "apexDistance": 0.018213,
+        "apexLocal": [
+          -3.26977,
+          3.806489
+        ]
+      },
+      {
+        "code": "110",
+        "status": "wedge",
+        "zone": "right",
+        "belowMinimum": false,
+        "volume": 4.54072,
+        "weight": 118.058715,
+        "jointAreas": [
+          3.856851,
+          5.660571,
+          7.07811
+        ],
+        "excavationArea": 9.560646,
+        "excavationPerimeter": 19.921923,
+        "apexDistance": 1.695313,
+        "apexLocal": [
+          6.687383,
+          -0.32335
+        ]
+      },
+      {
+        "code": "111",
+        "status": "wedge",
+        "zone": "roof",
+        "belowMinimum": false,
+        "volume": 5.686461,
+        "weight": 147.847983,
+        "jointAreas": [
+          5.5434,
+          5.28895,
+          8.186872
+        ],
+        "excavationArea": 10.766802,
+        "excavationPerimeter": 20.232706,
+        "apexDistance": 1.886331,
+        "apexLocal": [
+          0.915779,
+          6.824997
+        ]
+      }
+    ],
+    "statics": [
+      {
+        "code": "000",
+        "mode": "stable",
+        "planes": [],
+        "FS": null,
+        "bolts": [
+          {
+            "id": "B1",
+            "effective": false,
+            "eta": 0,
+            "force": 0
+          }
+        ]
+      },
+      {
+        "code": "001",
+        "mode": "twoPlanes",
+        "planes": [
+          1,
+          2
+        ],
+        "FS": 8.566361,
+        "FSfalling": 0.78611,
+        "FSunsupported": 0.969245,
+        "FSsupported": 8.566361,
+        "bolts": [
+          {
+            "id": "B1",
+            "effective": false,
+            "eta": 0,
+            "force": 0
+          }
+        ]
+      },
+      {
+        "code": "010",
+        "mode": "twoPlanes",
+        "planes": [
+          1,
+          3
+        ],
+        "FS": 580.142145,
+        "FSfalling": -267.814593,
+        "FSunsupported": 1.597012,
+        "FSsupported": 580.142145,
+        "bolts": [
+          {
+            "id": "B1",
+            "effective": false,
+            "eta": 0,
+            "force": 0
+          }
+        ]
+      },
+      {
+        "code": "101",
+        "mode": "plane",
+        "planes": [
+          2
+        ],
+        "FS": 357.10965,
+        "FSfalling": 267.814593,
+        "FSunsupported": 0.254855,
+        "FSsupported": 357.10965,
+        "bolts": [
+          {
+            "id": "B1",
+            "effective": false,
+            "eta": 0,
+            "force": 0
+          }
+        ]
+      },
+      {
+        "code": "110",
+        "mode": "plane",
+        "planes": [
+          3
+        ],
+        "FS": 7.88147,
+        "FSfalling": -0.78611,
+        "FSunsupported": 0.834475,
+        "FSsupported": 7.88147,
+        "bolts": [
+          {
+            "id": "B1",
+            "effective": false,
+            "eta": 0,
+            "force": 0
+          }
+        ]
+      },
+      {
+        "code": "111",
+        "mode": "falling",
+        "planes": [],
+        "FS": 4.201335,
+        "FSfalling": 4.201335,
+        "FSunsupported": 0,
+        "FSsupported": 4.201335,
+        "bolts": [
+          {
+            "id": "B1",
+            "effective": true,
+            "eta": 1,
+            "force": 100
+          }
+        ]
+      }
+    ]
+  }
+}

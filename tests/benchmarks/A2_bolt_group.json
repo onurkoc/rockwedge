@@ -1,0 +1,374 @@
+{
+  "meta": {
+    "name": "Drei Anker an der rechten Ulme (Onur, 20.11.2026): Vorlage Neu, B1 (4.6, 6.0) normal 4.85 m, B2 (5, 4.3) Richtung [4.8, 0.7] 4.86 m, B3 (5, 2.7) Richtung [5.2, 0.6] 0.95 m (kurz), je 100 kN",
+    "units": "SI"
+  },
+  "axis": {
+    "trend": 120,
+    "plunge": 10
+  },
+  "section": [
+    [
+      -5,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      4,
+      1
+    ],
+    [
+      -5,
+      4
+    ]
+  ],
+  "joints": [
+    {
+      "id": "J1",
+      "dip": 65,
+      "dipDirection": 30,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J2",
+      "dip": 70,
+      "dipDirection": 150,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J3",
+      "dip": 40,
+      "dipDirection": 270,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    }
+  ],
+  "rock": {
+    "unitWeight": 26
+  },
+  "supports": {
+    "boltEfficiency": "cosine",
+    "bolts": [
+      {
+        "id": "B1",
+        "collar": [
+          4.6,
+          6
+        ],
+        "direction": "normal",
+        "length": 4.85,
+        "capacity": 100
+      },
+      {
+        "id": "B2",
+        "collar": [
+          5,
+          4.3
+        ],
+        "direction": [
+          4.8,
+          0.7
+        ],
+        "length": 4.86,
+        "capacity": 100
+      },
+      {
+        "id": "B3",
+        "collar": [
+          5,
+          2.7
+        ],
+        "direction": [
+          5.2,
+          0.6
+        ],
+        "length": 0.95,
+        "capacity": 100
+      }
+    ]
+  },
+  "analysis": {
+    "mode": "characteristic",
+    "arcMaxAngle": 1,
+    "minVolume": 0.001
+  },
+  "expected": {
+    "warnings": [],
+    "source": "Referenzrechnung Claude (docs/verification/ref_1a.mjs, ref_1b.mjs), 19.11.2026",
+    "crossCheck": "nur Referenz; prueft SPEC_ETAPPE1B Nachtrag 1.3: alle Anker eines Keils in einem Querschnitt (s_w = 0.198 m); B3 wirkt dort (Laenge im Keil 0.782 m), an seiner eigenen dicksten Stelle (1.042 m) wuerde er nicht wirken",
+    "wedges": [
+      {
+        "code": "000",
+        "status": "wedge",
+        "zone": "floor",
+        "belowMinimum": false,
+        "volume": 84.313923,
+        "weight": 2192.161999,
+        "jointAreas": [
+          29.417282,
+          33.758591,
+          33.602895
+        ],
+        "excavationArea": 50.486716,
+        "excavationPerimeter": 32.618007,
+        "apexDistance": 5.010066,
+        "apexLocal": [
+          2.299395,
+          -5.010066
+        ]
+      },
+      {
+        "code": "001",
+        "status": "none"
+      },
+      {
+        "code": "010",
+        "status": "unbounded"
+      },
+      {
+        "code": "011",
+        "status": "wedge",
+        "zone": "right",
+        "belowMinimum": false,
+        "volume": 18.024707,
+        "weight": 468.642392,
+        "jointAreas": [
+          22.396758,
+          7.885935,
+          11.002556
+        ],
+        "excavationArea": 27.872466,
+        "excavationPerimeter": 29.023163,
+        "apexDistance": 2.064832,
+        "apexLocal": [
+          6.944417,
+          5.297826
+        ]
+      },
+      {
+        "code": "100",
+        "status": "wedge",
+        "zone": "lowerLeft",
+        "belowMinimum": false,
+        "volume": 6.88594,
+        "weight": 179.03445,
+        "jointAreas": [
+          12.795729,
+          3.517447,
+          5.209852
+        ],
+        "excavationArea": 14.939259,
+        "excavationPerimeter": 20.723241,
+        "apexDistance": 1.433163,
+        "apexLocal": [
+          -6.433163,
+          0.983676
+        ]
+      },
+      {
+        "code": "101",
+        "status": "unbounded"
+      },
+      {
+        "code": "110",
+        "status": "wedge",
+        "zone": "upperLeft",
+        "belowMinimum": true,
+        "volume": 0.000159,
+        "weight": 0.004131,
+        "jointAreas": [
+          0.042012,
+          0.002089,
+          0.00225
+        ],
+        "excavationArea": 0.041476,
+        "excavationPerimeter": 1.771067,
+        "apexDistance": 0.012829,
+        "apexLocal": [
+          -4.570914,
+          6.057626
+        ]
+      },
+      {
+        "code": "111",
+        "status": "wedge",
+        "zone": "roof",
+        "belowMinimum": false,
+        "volume": 13.027065,
+        "weight": 338.703695,
+        "jointAreas": [
+          16.069238,
+          9.242502,
+          8.336417
+        ],
+        "excavationArea": 18.96923,
+        "excavationPerimeter": 26.170142,
+        "apexDistance": 2.482403,
+        "apexLocal": [
+          -1.760032,
+          11.272274
+        ]
+      }
+    ],
+    "statics": [
+      {
+        "code": "000",
+        "mode": "stable",
+        "planes": [],
+        "FS": null,
+        "bolts": [
+          {
+            "id": "B1",
+            "effective": false,
+            "eta": 0,
+            "force": 0
+          },
+          {
+            "id": "B2",
+            "effective": false,
+            "eta": 0,
+            "force": 0
+          },
+          {
+            "id": "B3",
+            "effective": false,
+            "eta": 0,
+            "force": 0
+          }
+        ]
+      },
+      {
+        "code": "011",
+        "mode": "plane",
+        "planes": [
+          1
+        ],
+        "FS": 0.821661,
+        "FSfalling": 0.091462,
+        "FSunsupported": 0.326512,
+        "FSsupported": 0.821661,
+        "bolts": [
+          {
+            "id": "B1",
+            "effective": true,
+            "eta": 0.743465,
+            "force": 74.34654
+          },
+          {
+            "id": "B2",
+            "effective": true,
+            "eta": 0.546994,
+            "force": 54.699423
+          },
+          {
+            "id": "B3",
+            "effective": true,
+            "eta": 0.522139,
+            "force": 52.213924
+          }
+        ]
+      },
+      {
+        "code": "100",
+        "mode": "twoPlanes",
+        "planes": [
+          2,
+          3
+        ],
+        "FS": 1.543806,
+        "FSfalling": 0,
+        "FSunsupported": 1.543806,
+        "FSsupported": 1.543806,
+        "bolts": [
+          {
+            "id": "B1",
+            "effective": false,
+            "eta": 0,
+            "force": 0
+          },
+          {
+            "id": "B2",
+            "effective": false,
+            "eta": 0,
+            "force": 0
+          },
+          {
+            "id": "B3",
+            "effective": false,
+            "eta": 0,
+            "force": 0
+          }
+        ]
+      },
+      {
+        "code": "110",
+        "mode": "plane",
+        "planes": [
+          3
+        ],
+        "FS": 0.834475,
+        "FSfalling": 0,
+        "FSunsupported": 0.834475,
+        "FSsupported": 0.834475,
+        "bolts": [
+          {
+            "id": "B1",
+            "effective": false,
+            "eta": 0,
+            "force": 0
+          },
+          {
+            "id": "B2",
+            "effective": false,
+            "eta": 0,
+            "force": 0
+          },
+          {
+            "id": "B3",
+            "effective": false,
+            "eta": 0,
+            "force": 0
+          }
+        ]
+      },
+      {
+        "code": "111",
+        "mode": "falling",
+        "planes": [],
+        "FS": 0,
+        "FSfalling": 0,
+        "FSunsupported": 0,
+        "FSsupported": 0,
+        "bolts": [
+          {
+            "id": "B1",
+            "effective": false,
+            "eta": 0,
+            "force": 0
+          },
+          {
+            "id": "B2",
+            "effective": false,
+            "eta": 0,
+            "force": 0
+          },
+          {
+            "id": "B3",
+            "effective": false,
+            "eta": 0,
+            "force": 0
+          }
+        ]
+      }
+    ]
+  }
+}

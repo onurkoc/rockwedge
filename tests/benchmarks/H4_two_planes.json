@@ -1,0 +1,207 @@
+{
+  "meta": {
+    "name": "Handrechnung: Rechteck 6 x 6 m, Achse 000/00, J1 50/060, J2 50/120 (symmetrisch), J3 80/270; Keil links unten gleitet auf J1/J2",
+    "units": "SI"
+  },
+  "axis": {
+    "trend": 0,
+    "plunge": 0
+  },
+  "section": [
+    [
+      -3,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      -3,
+      6
+    ]
+  ],
+  "joints": [
+    {
+      "id": "J1",
+      "dip": 50,
+      "dipDirection": 60,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J2",
+      "dip": 50,
+      "dipDirection": 120,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J3",
+      "dip": 80,
+      "dipDirection": 270,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    }
+  ],
+  "rock": {
+    "unitWeight": 26
+  },
+  "analysis": {
+    "mode": "characteristic",
+    "arcMaxAngle": 1,
+    "minVolume": 0.001
+  },
+  "expected": {
+    "warnings": [
+      "W_JOINT_PARALLEL_AXIS"
+    ],
+    "source": "Referenzrechnung Claude (docs/verification/ref_1a.mjs, ref_1b.mjs), 19.11.2026",
+    "crossCheck": "Keilfaktor K = sin(beta)/sin(xi/2) (Wyllie & Mah 2004, Gl. 7.7 und 7.8, S. 157), FS = K tan phi / tan psi",
+    "wedges": [
+      {
+        "code": "000",
+        "status": "wedge",
+        "zone": "floor",
+        "belowMinimum": false,
+        "volume": 108.892562,
+        "weight": 2831.20662,
+        "jointAreas": [
+          41.034923,
+          41.034923,
+          55.286203
+        ],
+        "excavationArea": 62.353829,
+        "excavationPerimeter": 44.78461,
+        "apexDistance": 5.239096,
+        "apexLocal": [
+          2.076206,
+          -5.239096
+        ]
+      },
+      {
+        "code": "001",
+        "status": "wedge",
+        "zone": "lowerLeft",
+        "belowMinimum": false,
+        "volume": 18.025312,
+        "weight": 468.658106,
+        "jointAreas": [
+          7.010602,
+          7.010602,
+          51.901817
+        ],
+        "excavationArea": 60.415173,
+        "excavationPerimeter": 43.580976,
+        "apexDistance": 0.895072,
+        "apexLocal": [
+          -3.895072,
+          0.923794
+        ]
+      },
+      {
+        "code": "010",
+        "status": "unbounded"
+      },
+      {
+        "code": "011",
+        "status": "unbounded"
+      },
+      {
+        "code": "100",
+        "status": "unbounded"
+      },
+      {
+        "code": "101",
+        "status": "unbounded"
+      },
+      {
+        "code": "110",
+        "status": "wedge",
+        "zone": "upperRight",
+        "belowMinimum": false,
+        "volume": 18.025312,
+        "weight": 468.658106,
+        "jointAreas": [
+          7.010602,
+          7.010602,
+          51.901817
+        ],
+        "excavationArea": 60.415173,
+        "excavationPerimeter": 43.580976,
+        "apexDistance": 0.895072,
+        "apexLocal": [
+          3.895072,
+          5.076206
+        ]
+      },
+      {
+        "code": "111",
+        "status": "wedge",
+        "zone": "roof",
+        "belowMinimum": false,
+        "volume": 108.892562,
+        "weight": 2831.20662,
+        "jointAreas": [
+          41.034923,
+          41.034923,
+          55.286203
+        ],
+        "excavationArea": 62.353829,
+        "excavationPerimeter": 44.78461,
+        "apexDistance": 5.239096,
+        "apexLocal": [
+          -2.076206,
+          11.239096
+        ]
+      }
+    ],
+    "statics": [
+      {
+        "code": "000",
+        "mode": "stable",
+        "planes": [],
+        "FS": null
+      },
+      {
+        "code": "001",
+        "mode": "twoPlanes",
+        "planes": [
+          1,
+          2
+        ],
+        "FS": 0.734447,
+        "FSfalling": 0,
+        "FSunsupported": 0.734447,
+        "FSsupported": 0.734447
+      },
+      {
+        "code": "110",
+        "mode": "plane",
+        "planes": [
+          3
+        ],
+        "FS": 0.123465,
+        "FSfalling": 0,
+        "FSunsupported": 0.123465,
+        "FSsupported": 0.123465
+      },
+      {
+        "code": "111",
+        "mode": "falling",
+        "planes": [],
+        "FS": 0,
+        "FSfalling": 0,
+        "FSunsupported": 0,
+        "FSsupported": 0
+      }
+    ]
+  }
+}

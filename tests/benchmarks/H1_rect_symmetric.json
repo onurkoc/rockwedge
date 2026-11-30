@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "name": "Handrechnung: Rechteck 6 x 4 m, drei Trennflaechen 60 Grad im 120-Grad-Abstand, Achse Nord",
+    "units": "SI"
+  },
+  "axis": {
+    "trend": 0,
+    "plunge": 0
+  },
+  "section": [
+    [
+      -3,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      -3,
+      4
+    ]
+  ],
+  "joints": [
+    {
+      "id": "J1",
+      "dip": 60,
+      "dipDirection": 0,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J2",
+      "dip": 60,
+      "dipDirection": 120,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J3",
+      "dip": 60,
+      "dipDirection": 240,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    }
+  ],
+  "rock": {
+    "unitWeight": 26
+  },
+  "analysis": {
+    "mode": "characteristic",
+    "arcMaxAngle": 1,
+    "minVolume": 0.001
+  },
+  "expected": {
+    "warnings": [],
+    "source": "Referenzrechnung Claude (docs/verification/ref_1a.mjs, ref_1b.mjs), 19.11.2026",
+    "crossCheck": "geschlossene Formel SPEC Kap. 11.3",
+    "wedges": [
+      {
+        "code": "000",
+        "status": "wedge",
+        "zone": "floor",
+        "belowMinimum": false,
+        "volume": 15.588457,
+        "weight": 405.299889,
+        "jointAreas": [
+          10.392305,
+          10.392305,
+          10.392305
+        ],
+        "excavationArea": 15.588457,
+        "excavationPerimeter": 18,
+        "apexDistance": 3,
+        "apexLocal": [
+          0,
+          -3
+        ]
+      },
+      {
+        "code": "001",
+        "status": "none"
+      },
+      {
+        "code": "010",
+        "status": "none"
+      },
+      {
+        "code": "011",
+        "status": "unbounded"
+      },
+      {
+        "code": "100",
+        "status": "unbounded"
+      },
+      {
+        "code": "101",
+        "status": "none"
+      },
+      {
+        "code": "110",
+        "status": "none"
+      },
+      {
+        "code": "111",
+        "status": "wedge",
+        "zone": "roof",
+        "belowMinimum": false,
+        "volume": 15.588457,
+        "weight": 405.299889,
+        "jointAreas": [
+          10.392305,
+          10.392305,
+          10.392305
+        ],
+        "excavationArea": 15.588457,
+        "excavationPerimeter": 18,
+        "apexDistance": 3,
+        "apexLocal": [
+          0,
+          7
+        ]
+      }
+    ],
+    "statics": [
+      {
+        "code": "000",
+        "mode": "stable",
+        "planes": [],
+        "FS": null
+      },
+      {
+        "code": "111",
+        "mode": "falling",
+        "planes": [],
+        "FS": 0,
+        "FSfalling": 0,
+        "FSunsupported": 0,
+        "FSsupported": 0
+      }
+    ]
+  }
+}

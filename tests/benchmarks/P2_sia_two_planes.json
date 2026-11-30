@@ -1,0 +1,226 @@
+{
+  "meta": {
+    "name": "Erforderlicher Ausbaudruck SIA: wie H4 (Gleiten auf zwei Flaechen)",
+    "units": "SI"
+  },
+  "axis": {
+    "trend": 0,
+    "plunge": 0
+  },
+  "section": [
+    [
+      -3,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      -3,
+      6
+    ]
+  ],
+  "joints": [
+    {
+      "id": "J1",
+      "dip": 50,
+      "dipDirection": 60,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J2",
+      "dip": 50,
+      "dipDirection": 120,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J3",
+      "dip": 80,
+      "dipDirection": 270,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    }
+  ],
+  "rock": {
+    "unitWeight": 26
+  },
+  "analysis": {
+    "mode": "sia",
+    "arcMaxAngle": 1,
+    "minVolume": 0.001
+  },
+  "expected": {
+    "warnings": [
+      "W_JOINT_PARALLEL_AXIS"
+    ],
+    "source": "Referenzrechnung Claude (docs/verification/ref_1a.mjs, ref_1b.mjs), 19.11.2026",
+    "crossCheck": "nur Referenz (SPEC_ETAPPE2C 2)",
+    "wedges": [
+      {
+        "code": "000",
+        "status": "wedge",
+        "zone": "floor",
+        "belowMinimum": false,
+        "volume": 108.892562,
+        "weight": 2831.20662,
+        "jointAreas": [
+          41.034923,
+          41.034923,
+          55.286203
+        ],
+        "excavationArea": 62.353829,
+        "excavationPerimeter": 44.78461,
+        "apexDistance": 5.239096,
+        "apexLocal": [
+          2.076206,
+          -5.239096
+        ]
+      },
+      {
+        "code": "001",
+        "status": "wedge",
+        "zone": "lowerLeft",
+        "belowMinimum": false,
+        "volume": 18.025312,
+        "weight": 468.658106,
+        "jointAreas": [
+          7.010602,
+          7.010602,
+          51.901817
+        ],
+        "excavationArea": 60.415173,
+        "excavationPerimeter": 43.580976,
+        "apexDistance": 0.895072,
+        "apexLocal": [
+          -3.895072,
+          0.923794
+        ]
+      },
+      {
+        "code": "010",
+        "status": "unbounded"
+      },
+      {
+        "code": "011",
+        "status": "unbounded"
+      },
+      {
+        "code": "100",
+        "status": "unbounded"
+      },
+      {
+        "code": "101",
+        "status": "unbounded"
+      },
+      {
+        "code": "110",
+        "status": "wedge",
+        "zone": "upperRight",
+        "belowMinimum": false,
+        "volume": 18.025312,
+        "weight": 468.658106,
+        "jointAreas": [
+          7.010602,
+          7.010602,
+          51.901817
+        ],
+        "excavationArea": 60.415173,
+        "excavationPerimeter": 43.580976,
+        "apexDistance": 0.895072,
+        "apexLocal": [
+          3.895072,
+          5.076206
+        ]
+      },
+      {
+        "code": "111",
+        "status": "wedge",
+        "zone": "roof",
+        "belowMinimum": false,
+        "volume": 108.892562,
+        "weight": 2831.20662,
+        "jointAreas": [
+          41.034923,
+          41.034923,
+          55.286203
+        ],
+        "excavationArea": 62.353829,
+        "excavationPerimeter": 44.78461,
+        "apexDistance": 5.239096,
+        "apexLocal": [
+          -2.076206,
+          11.239096
+        ]
+      }
+    ],
+    "statics": [
+      {
+        "code": "000",
+        "mode": "stable",
+        "planes": [],
+        "sia": null,
+        "requiredPressure": {
+          "p": null,
+          "reason": "stable"
+        }
+      },
+      {
+        "code": "001",
+        "mode": "twoPlanes",
+        "planes": [
+          1,
+          2
+        ],
+        "sia": {
+          "governing": "unsupported",
+          "utilisation": 1.797271,
+          "ok": false
+        },
+        "requiredPressure": {
+          "p": 2.229929,
+          "reason": null
+        }
+      },
+      {
+        "code": "110",
+        "mode": "plane",
+        "planes": [
+          3
+        ],
+        "sia": {
+          "governing": "unsupported",
+          "utilisation": 10.691247,
+          "ok": false
+        },
+        "requiredPressure": {
+          "p": 9.948846,
+          "reason": null
+        }
+      },
+      {
+        "code": "111",
+        "mode": "falling",
+        "planes": [],
+        "sia": {
+          "governing": "falling",
+          "utilisation": null,
+          "ok": false
+        },
+        "requiredPressure": {
+          "p": 45.405497,
+          "reason": null
+        }
+      }
+    ]
+  }
+}

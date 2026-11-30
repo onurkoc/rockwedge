@@ -1,0 +1,256 @@
+{
+  "meta": {
+    "name": "Warnungsfall W1: Kreis R = 5 m, Achse 086.9/50.2 (1 Grad neben der Schnittlinie J1/J2 bei 085.9/50.2)",
+    "units": "SI"
+  },
+  "axis": {
+    "trend": 86.9,
+    "plunge": 50.2
+  },
+  "section": [
+    [
+      5,
+      0,
+      1
+    ],
+    [
+      -5,
+      0,
+      1
+    ]
+  ],
+  "joints": [
+    {
+      "id": "J1",
+      "dip": 65,
+      "dipDirection": 30,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J2",
+      "dip": 70,
+      "dipDirection": 150,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J3",
+      "dip": 40,
+      "dipDirection": 270,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    }
+  ],
+  "rock": {
+    "unitWeight": 26
+  },
+  "analysis": {
+    "mode": "characteristic",
+    "arcMaxAngle": 1,
+    "minVolume": 0.001
+  },
+  "expected": {
+    "warnings": [
+      "W_LONG_WEDGE"
+    ],
+    "source": "Referenzrechnung Claude (docs/verification/ref_1a.mjs, ref_1b.mjs), 19.11.2026",
+    "crossCheck": "nur Referenz; prueft W_LONG_WEDGE (Keile laenger als 10 D)",
+    "wedges": [
+      {
+        "code": "000",
+        "status": "wedge",
+        "zone": "lowerLeft",
+        "belowMinimum": false,
+        "volume": 32.605626,
+        "weight": 847.74628,
+        "jointAreas": [
+          75.225659,
+          141.615224,
+          0.735382
+        ],
+        "excavationArea": 142.362241,
+        "excavationPerimeter": 535.207972,
+        "apexDistance": 0.76673,
+        "apexLocal": [
+          -2.621885,
+          -5.136221
+        ]
+      },
+      {
+        "code": "001",
+        "status": "wedge",
+        "zone": "lowerRight",
+        "belowMinimum": false,
+        "volume": 9.824554,
+        "weight": 255.438405,
+        "jointAreas": [
+          75.946887,
+          30.636667,
+          0.311239
+        ],
+        "excavationArea": 74.076779,
+        "excavationPerimeter": 396.058707,
+        "apexDistance": 0.442883,
+        "apexLocal": [
+          2.395589,
+          -4.88727
+        ]
+      },
+      {
+        "code": "010",
+        "status": "unbounded"
+      },
+      {
+        "code": "011",
+        "status": "wedge",
+        "zone": "right",
+        "belowMinimum": false,
+        "volume": 93.907517,
+        "weight": 2441.595433,
+        "jointAreas": [
+          157.133857,
+          151.332044,
+          2.657937
+        ],
+        "excavationArea": 252.041803,
+        "excavationPerimeter": 238.549361,
+        "apexDistance": 1.247872,
+        "apexLocal": [
+          6.234241,
+          -0.410637
+        ]
+      },
+      {
+        "code": "100",
+        "status": "wedge",
+        "zone": "left",
+        "belowMinimum": false,
+        "volume": 93.907517,
+        "weight": 2441.595433,
+        "jointAreas": [
+          157.133857,
+          151.332044,
+          2.657937
+        ],
+        "excavationArea": 252.041803,
+        "excavationPerimeter": 238.549361,
+        "apexDistance": 1.247872,
+        "apexLocal": [
+          -6.234241,
+          0.410637
+        ]
+      },
+      {
+        "code": "101",
+        "status": "unbounded"
+      },
+      {
+        "code": "110",
+        "status": "wedge",
+        "zone": "upperLeft",
+        "belowMinimum": false,
+        "volume": 9.824554,
+        "weight": 255.438405,
+        "jointAreas": [
+          75.946887,
+          30.636667,
+          0.311239
+        ],
+        "excavationArea": 74.076779,
+        "excavationPerimeter": 396.058707,
+        "apexDistance": 0.442883,
+        "apexLocal": [
+          -2.395589,
+          4.88727
+        ]
+      },
+      {
+        "code": "111",
+        "status": "wedge",
+        "zone": "upperRight",
+        "belowMinimum": false,
+        "volume": 32.605626,
+        "weight": 847.74628,
+        "jointAreas": [
+          75.225659,
+          141.615224,
+          0.735382
+        ],
+        "excavationArea": 142.362241,
+        "excavationPerimeter": 535.207972,
+        "apexDistance": 0.76673,
+        "apexLocal": [
+          2.621885,
+          5.136221
+        ]
+      }
+    ],
+    "statics": [
+      {
+        "code": "000",
+        "mode": "stable",
+        "planes": [],
+        "FS": null
+      },
+      {
+        "code": "001",
+        "mode": "twoPlanes",
+        "planes": [
+          1,
+          2
+        ],
+        "FS": 0.969245,
+        "FSfalling": 0,
+        "FSunsupported": 0.969245,
+        "FSsupported": 0.969245
+      },
+      {
+        "code": "011",
+        "mode": "plane",
+        "planes": [
+          1
+        ],
+        "FS": 0.326512,
+        "FSfalling": 0,
+        "FSunsupported": 0.326512,
+        "FSsupported": 0.326512
+      },
+      {
+        "code": "100",
+        "mode": "twoPlanes",
+        "planes": [
+          2,
+          3
+        ],
+        "FS": 1.543806,
+        "FSfalling": 0,
+        "FSunsupported": 1.543806,
+        "FSsupported": 1.543806
+      },
+      {
+        "code": "110",
+        "mode": "plane",
+        "planes": [
+          3
+        ],
+        "FS": 0.834475,
+        "FSfalling": 0,
+        "FSunsupported": 0.834475,
+        "FSsupported": 0.834475
+      },
+      {
+        "code": "111",
+        "mode": "falling",
+        "planes": [],
+        "FS": 0,
+        "FSfalling": 0,
+        "FSunsupported": 0,
+        "FSsupported": 0
+      }
+    ]
+  }
+}

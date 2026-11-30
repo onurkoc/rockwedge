@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "name": "Handrechnung: wie G1 (gamma 26), J1 c = 10 kPa, Wasserdruck 5 kPa nur auf J1; Gleiten auf J1",
+    "units": "SI"
+  },
+  "axis": {
+    "trend": 0,
+    "plunge": 0
+  },
+  "section": [
+    [
+      -1.5,
+      0
+    ],
+    [
+      1.5,
+      0
+    ],
+    [
+      1.5,
+      3
+    ],
+    [
+      -1.5,
+      3
+    ]
+  ],
+  "joints": [
+    {
+      "id": "J1",
+      "dip": 45,
+      "dipDirection": 0,
+      "friction": 35,
+      "cohesion": 10,
+      "waterPressure": 5
+    },
+    {
+      "id": "J2",
+      "dip": 45,
+      "dipDirection": 60,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J3",
+      "dip": 45,
+      "dipDirection": 300,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    }
+  ],
+  "rock": {
+    "unitWeight": 26
+  },
+  "analysis": {
+    "mode": "characteristic",
+    "arcMaxAngle": 1,
+    "minVolume": 0.001
+  },
+  "expected": {
+    "warnings": [],
+    "source": "Referenzrechnung Claude (docs/verification/ref_1a.mjs, ref_1b.mjs), 19.11.2026",
+    "crossCheck": "FS = ((G cos a - u A) tan phi + c A) / (G sin a), SPEC_ETAPPE1B Kap. 9",
+    "wedges": [
+      {
+        "code": "000",
+        "status": "unbounded"
+      },
+      {
+        "code": "001",
+        "status": "none"
+      },
+      {
+        "code": "010",
+        "status": "none"
+      },
+      {
+        "code": "011",
+        "status": "wedge",
+        "zone": "roof",
+        "belowMinimum": false,
+        "volume": 3.375,
+        "weight": 87.75,
+        "jointAreas": [
+          5.511352,
+          5.511352,
+          5.511352
+        ],
+        "excavationArea": 3.897114,
+        "excavationPerimeter": 9,
+        "apexDistance": 2.598076,
+        "apexLocal": [
+          0,
+          5.598076
+        ]
+      },
+      {
+        "code": "100",
+        "status": "wedge",
+        "zone": "floor",
+        "belowMinimum": false,
+        "volume": 3.375,
+        "weight": 87.75,
+        "jointAreas": [
+          5.511352,
+          5.511352,
+          5.511352
+        ],
+        "excavationArea": 3.897114,
+        "excavationPerimeter": 9,
+        "apexDistance": 2.598076,
+        "apexLocal": [
+          0,
+          -2.598076
+        ]
+      },
+      {
+        "code": "101",
+        "status": "none"
+      },
+      {
+        "code": "110",
+        "status": "none"
+      },
+      {
+        "code": "111",
+        "status": "unbounded"
+      }
+    ],
+    "statics": [
+      {
+        "code": "011",
+        "mode": "plane",
+        "planes": [
+          1
+        ],
+        "FS": 1.277466,
+        "FSfalling": 0,
+        "FSunsupported": 1.277466,
+        "FSsupported": 1.277466
+      },
+      {
+        "code": "100",
+        "mode": "stable",
+        "planes": [],
+        "FS": null
+      }
+    ]
+  }
+}

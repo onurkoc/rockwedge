@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "name": "Vergleichsfall V2: Rechteck 8 x 6 m, Achse 075/00",
+    "units": "SI"
+  },
+  "axis": {
+    "trend": 75,
+    "plunge": 0
+  },
+  "section": [
+    [
+      -4,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      -4,
+      6
+    ]
+  ],
+  "joints": [
+    {
+      "id": "J1",
+      "dip": 65,
+      "dipDirection": 30,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J2",
+      "dip": 70,
+      "dipDirection": 150,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    },
+    {
+      "id": "J3",
+      "dip": 40,
+      "dipDirection": 270,
+      "friction": 35,
+      "cohesion": 0,
+      "waterPressure": 0
+    }
+  ],
+  "rock": {
+    "unitWeight": 26
+  },
+  "analysis": {
+    "mode": "characteristic",
+    "arcMaxAngle": 1,
+    "minVolume": 0.001
+  },
+  "expected": {
+    "warnings": [],
+    "source": "Referenzrechnung Claude (docs/verification/ref_1a.mjs, ref_1b.mjs), 19.11.2026",
+    "crossCheck": "Vergleichsprogramm (Onur), ausstehend",
+    "wedges": [
+      {
+        "code": "000",
+        "status": "wedge",
+        "zone": "floor",
+        "belowMinimum": false,
+        "volume": 35.120503,
+        "weight": 913.133075,
+        "jointAreas": [
+          16.208,
+          15.632172,
+          22.852707
+        ],
+        "excavationArea": 29.702503,
+        "excavationPerimeter": 24.846628,
+        "apexDistance": 3.547227,
+        "apexLocal": [
+          -1.296582,
+          -3.547227
+        ]
+      },
+      {
+        "code": "001",
+        "status": "unbounded"
+      },
+      {
+        "code": "010",
+        "status": "wedge",
+        "zone": "lowerRight",
+        "belowMinimum": false,
+        "volume": 2.751925,
+        "weight": 71.550039,
+        "jointAreas": [
+          4.009032,
+          7.575509,
+          1.170541
+        ],
+        "excavationArea": 9.640039,
+        "excavationPerimeter": 17.307415,
+        "apexDistance": 0.856405,
+        "apexLocal": [
+          4.856405,
+          0.573551
+        ]
+      },
+      {
+        "code": "011",
+        "status": "none"
+      },
+      {
+        "code": "100",
+        "status": "none"
+      },
+      {
+        "code": "101",
+        "status": "wedge",
+        "zone": "upperLeft",
+        "belowMinimum": false,
+        "volume": 2.751925,
+        "weight": 71.550039,
+        "jointAreas": [
+          4.009032,
+          7.575509,
+          1.170541
+        ],
+        "excavationArea": 9.640039,
+        "excavationPerimeter": 17.307415,
+        "apexDistance": 0.856405,
+        "apexLocal": [
+          -4.856405,
+          5.426449
+        ]
+      },
+      {
+        "code": "110",
+        "status": "unbounded"
+      },
+      {
+        "code": "111",
+        "status": "wedge",
+        "zone": "roof",
+        "belowMinimum": false,
+        "volume": 35.120503,
+        "weight": 913.133075,
+        "jointAreas": [
+          16.208,
+          15.632172,
+          22.852707
+        ],
+        "excavationArea": 29.702503,
+        "excavationPerimeter": 24.846628,
+        "apexDistance": 3.547227,
+        "apexLocal": [
+          1.296582,
+          9.547227
+        ]
+      }
+    ],
+    "statics": [
+      {
+        "code": "000",
+        "mode": "stable",
+        "planes": [],
+        "FS": null
+      },
+      {
+        "code": "010",
+        "mode": "twoPlanes",
+        "planes": [
+          1,
+          3
+        ],
+        "FS": 1.597012,
+        "FSfalling": 0,
+        "FSunsupported": 1.597012,
+        "FSsupported": 1.597012
+      },
+      {
+        "code": "101",
+        "mode": "plane",
+        "planes": [
+          2
+        ],
+        "FS": 0.254855,
+        "FSfalling": 0,
+        "FSunsupported": 0.254855,
+        "FSsupported": 0.254855
+      },
+      {
+        "code": "111",
+        "mode": "falling",
+        "planes": [],
+        "FS": 0,
+        "FSfalling": 0,
+        "FSunsupported": 0,
+        "FSsupported": 0
+      }
+    ]
+  }
+}

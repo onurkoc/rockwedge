@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>RockWedge</title>
+  <script>
+    // Apply a stored light/dark choice before the first paint (same key as app/lib/theme.js).
+    try {
+      var t = localStorage.getItem('rockwedge.theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) { /* storage not available: follow the system */ }
+  </script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <!-- Three.js (SPEC_ETAPPE2B 2): only the tab "3D" loads it, at the first time it is chosen (dynamic import in main.js).
+       The map lets lib/three/OrbitControls.js find its import "three". No CDN. -->
+  <script type="importmap">{ "imports": { "three": "./lib/three/three.module.js" } }</script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 21 V14 A8 8 0 0 1 20 14 V21"></path>
+        <path d="M12 2 L6.6 8.2 M12 2 L17.4 8.2"></path>
+      </svg>
+      <span>RockWedge</span>
+    </div>
+
+    <div class="model-name">
+      <span class="visually-hidden" data-i18n="ui.model.label"></span>
+      <span id="model-name"></span>
+      <span id="dirty-mark" hidden data-i18n-title="ui.model.dirty" aria-hidden="true">●</span>
+      <span id="dirty-text" class="visually-hidden" hidden data-i18n="ui.model.dirty"></span>
+    </div>
+
+    <div class="toolbar" role="group" data-i18n-aria-label="ui.file.group">
+      <button type="button" class="btn" id="btn-new" data-icon="file"><span data-i18n="ui.file.new"></span></button>
+      <button type="button" class="btn" id="btn-open" data-icon="folder"><span data-i18n="ui.file.open"></span></button>
+      <button type="button" class="btn" id="btn-save" data-icon="save"><span data-i18n="ui.file.save"></span></button>
+      <button type="button" class="btn" id="btn-doc" data-icon="file" data-i18n-title="ui.btn.resultDocTitle" disabled><span data-i18n="ui.btn.resultDoc"></span></button>
+    </div>
+
+    <p class="calc-status" id="calc-status" role="status" data-i18n-aria-label="ui.status.label"></p>
+
+    <div class="header-spacer"></div>
+
+    <div class="segmented" role="group" data-i18n-aria-label="ui.lang.label" id="lang-switch">
+      <button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+    </div>
+
+    <div class="segmented" role="group" data-i18n-aria-label="ui.theme.label" id="theme-switch">
+      <button type="button" data-theme-choice="light" aria-pressed="false" data-i18n="ui.theme.light"></button>
+      <button type="button" data-theme-choice="dark" aria-pressed="false" data-i18n="ui.theme.dark"></button>
+      <button type="button" data-theme-choice="system" aria-pressed="false" data-i18n="ui.theme.system"></button>
+    </div>
+  </header>
+
+  <main class="layout" id="layout">
+    <aside class="inputs" id="inputs" data-i18n-aria-label="ui.inputs">
+      <h2 class="visually-hidden" data-i18n="ui.inputs"></h2>
+      <!-- input areas of SPEC_ETAPPE2A 5.1; the bodies are built by app/ui/inputs.js -->
+      <details class="panel" data-section="project" open>
+        <summary><span class="summary-title" data-i18n="ui.section.project"></span><span class="summary-info"></span><span class="summary-errors" hidden></span></summary>
+        <div class="panel-body"></div>
+      </details>
+      <details class="panel" data-section="axis" open>
+        <summary><span class="summary-title" data-i18n="ui.section.axis"></span><span class="summary-info"></span><span class="summary-errors" hidden></span></summary>
+        <div class="panel-body"></div>
+      </details>
+      <details class="panel" data-section="section" open>
+        <summary><span class="summary-title" data-i18n="ui.section.section"></span><span class="summary-info"></span><span class="summary-errors" hidden></span></summary>
+        <div class="panel-body"></div>
+      </details>
+      <details class="panel" data-section="joints">
+        <summary><span class="summary-title" data-i18n="ui.section.joints"></span><span class="summary-info"></span><span class="summary-errors" hidden></span></summary>
+        <div class="panel-body"></div>
+      </details>
+      <details class="panel" data-section="rock">
+        <summary><span class="summary-title" data-i18n="ui.section.rock"></span><span class="summary-info"></span><span class="summary-errors" hidden></span></summary>
+        <div class="panel-body"></div>
+      </details>
+      <details class="panel" data-section="seismic">
+        <summary><span class="summary-title" data-i18n="ui.section.seismic"></span><span class="summary-info"></span><span class="summary-errors" hidden></span></summary>
+        <div class="panel-body"></div>
+      </details>
+      <details class="panel" data-section="pressure">
+        <summary><span class="summary-title" data-i18n="ui.section.pressure"></span><span class="summary-info"></span><span class="summary-errors" hidden></span></summary>
+        <div class="panel-body"></div>
+      </details>
+      <details class="panel" data-section="bolts">
+        <summary><span class="summary-title" data-i18n="ui.section.bolts"></span><span class="summary-info"></span><span class="summary-errors" hidden></span></summary>
+        <div class="panel-body"></div>
+      </details>
+      <details class="panel" data-section="analysis">
+        <summary><span class="summary-title" data-i18n="ui.section.analysis"></span><span class="summary-info"></span><span class="summary-errors" hidden></span></summary>
+        <div class="panel-body"></div>
+      </details>
+      <details class="panel" data-section="partialFactors" hidden>
+        <summary><span class="summary-title" data-i18n="ui.section.partialFactors"></span><span class="summary-info"></span><span class="summary-errors" hidden></span></summary>
+        <div class="panel-body"></div>
+      </details>
+    </aside>
+
+    <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" tabindex="0"
+         data-i18n-aria-label="ui.resize" data-i18n-title="ui.resize"></div>
+
+    <section class="output" data-i18n-aria-label="ui.output">
+      <div class="output-head">
+        <div class="tabs main-tabs" role="tablist" id="main-tabs" data-i18n-aria-label="ui.tabs.main">
+          <button type="button" role="tab" class="tab" id="tab-section" data-tab="section" aria-controls="panel-section" aria-selected="true"><span data-i18n="ui.tab.section"></span></button>
+          <button type="button" role="tab" class="tab" id="tab-view3d" data-tab="view3d" aria-controls="panel-view3d" aria-selected="false" tabindex="-1"><span data-i18n="ui.tab.view3d"></span></button>
+          <button type="button" role="tab" class="tab" id="tab-stereonet" data-tab="stereonet" aria-controls="panel-stereonet" aria-selected="false" tabindex="-1"><span data-i18n="ui.tab.stereonet"></span></button>
+          <button type="button" role="tab" class="tab" id="tab-result" data-tab="result" aria-controls="panel-result" aria-selected="false" tabindex="-1"><span data-i18n="ui.tab.result"></span><span class="tab-badge" id="result-badge" hidden></span></button>
+        </div>
+      </div>
+      <p class="notice" id="app-notice" role="status" hidden></p>
+      <div class="main-panels" id="main-panels">
+        <div role="tabpanel" class="main-panel area area-section" id="panel-section" data-panel="section" aria-labelledby="tab-section">
+          <div id="sketch"></div>
+        </div>
+        <div role="tabpanel" class="main-panel area area-section" id="panel-view3d" data-panel="view3d" aria-labelledby="tab-view3d" hidden>
+          <div id="view3d"></div>
+        </div>
+        <div role="tabpanel" class="main-panel area area-section" id="panel-stereonet" data-panel="stereonet" aria-labelledby="tab-stereonet" hidden>
+          <div id="stereonet"></div>
+        </div>
+        <div role="tabpanel" class="main-panel area" id="panel-result" data-panel="result" aria-labelledby="tab-result" hidden>
+          <div id="result"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="print-doc" aria-hidden="true"></div>
+
+  <input type="file" id="file-input" accept=".json,application/json" hidden>
+</body>
+</html>
