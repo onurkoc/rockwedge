@@ -33,6 +33,11 @@ export const MESSAGES = {
 
     // --- left: input ---
     'ui.inputs': 'Eingabe',
+    'ui.view.label': 'Ansicht',
+    'ui.view.graphic': 'Grafik',
+    'ui.links.label': 'Links',
+    'ui.links.apps': 'Alle Apps',
+    'ui.links.validation': 'Methode und Validierung',
     'ui.resize': 'Breite der Eingabe verstellen',
 
     // --- right: tabs ---
@@ -508,6 +513,11 @@ export const MESSAGES = {
 
     // --- left: input ---
     'ui.inputs': 'Input',
+    'ui.view.label': 'View',
+    'ui.view.graphic': 'Graphic',
+    'ui.links.label': 'Links',
+    'ui.links.apps': 'All apps',
+    'ui.links.validation': 'Method and validation',
     'ui.resize': 'Resize the input panel',
 
     // --- right: tabs ---

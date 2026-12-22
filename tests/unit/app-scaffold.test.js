@@ -37,8 +37,20 @@ test('app: the folders and files of SPEC_ETAPPE2A 2 exist', () => {
   }
 });
 
+// addresses that are not loaded by the page: links a visitor can follow and the canonical address
+const PAGE_ADDRESSES = [
+  'https://cv.onurkoc.net',
+  'https://apps.onurkoc.net',
+  'https://www.linkedin.com/in/onur-koc-2ba17020/',
+  'https://github.com/onurkoc/rockwedge/issues',
+  'https://rockwedge.onurkoc.net/app/og.png',
+  'https://rockwedge.onurkoc.net/app/validation.html',
+  'https://rockwedge.onurkoc.net/app/',
+];
+
 test('app: index.html loads style.css and main.js as a module, no external resources', () => {
-  const html = readFileSync(path.join(appDir, 'index.html'), 'utf8');
+  let html = readFileSync(path.join(appDir, 'index.html'), 'utf8');
+  for (const url of PAGE_ADDRESSES) html = html.replaceAll(`href="${url}"`, 'href=""');
   assert.match(html, /<link rel="stylesheet" href="style\.css">/);
   assert.match(html, /<script type="module" src="main\.js"><\/script>/);
   assert.doesNotMatch(html, /(?:src|href)="(?:https?:)?\/\//);

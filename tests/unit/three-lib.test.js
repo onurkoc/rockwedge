@@ -41,6 +41,16 @@ test('U13 LICENSE is MIT; the library files are not edited (their imports are th
   assert.match(read('app', 'lib', 'three', 'OrbitControls.js'), /from 'three'/);
 });
 
+// addresses that are not loaded by the page: links a visitor can follow, canonical address and preview image (metadata)
+const PAGE_ADDRESSES = [
+  'https://cv.onurkoc.net',
+  'https://apps.onurkoc.net',
+  'https://www.linkedin.com/in/onur-koc-2ba17020/',
+  'https://github.com/onurkoc/rockwedge/issues',
+  'https://rockwedge.onurkoc.net/app/',
+  'https://rockwedge.onurkoc.net/app/og.png',
+];
+
 test('U13 the import map in index.html leads "three" to lib/three/three.module.js; no CDN, no npm in the repository', () => {
   const html = read('app', 'index.html');
   const m = /<script type="importmap">([\s\S]*?)<\/script>/.exec(html);
@@ -49,7 +59,9 @@ test('U13 the import map in index.html leads "three" to lib/three/three.module.j
   assert.equal(map.imports.three, './lib/three/three.module.js');
   assert.ok(existsSync(path.join(root, 'app', map.imports.three)));
   assert.ok(html.indexOf('importmap') < html.indexOf('type="module"'), 'the map comes before the first module script');
-  assert.ok(!/https?:\/\/(?!registry)/.test(html.replace(/<!--[\s\S]*?-->/g, '')), 'no external address in index.html');
+  let page = html.replace(/<!--[\s\S]*?-->/g, '');
+  for (const url of PAGE_ADDRESSES) page = page.replaceAll(`"${url}"`, '""');
+  assert.ok(!/https?:\/\/(?!registry)/.test(page), 'no other external address in index.html');
   assert.ok(!existsSync(path.join(root, 'node_modules')));
   assert.deepEqual(JSON.parse(read('package.json')), { name: 'rockwedge', private: true, type: 'module' });
 });

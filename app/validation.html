@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>RockWedge – method, limits, validation</title>
+  <meta name="description" content="RockWedge: methods used, limits of the calculation and what has been compared with other calculations.">
+  <link rel="canonical" href="https://rockwedge.onurkoc.net/app/validation.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="validation.css">
+  <script type="module" src="validation.js"></script>
+</head>
+<body>
+  <main class="doc-page">
+    <div class="doc-bar">
+      <a href="./">← RockWedge</a>
+      <div class="segmented" role="group" aria-label="Sprache / Language" id="lang-switch">
+        <button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      </div>
+    </div>
+      <article lang="en" data-page-lang="en">
+        <h1>Method, limits, validation</h1>
+        <p>RockWedge determines the largest possible rock wedges formed by three joint sets around an opening and their safety against falling and sliding. As of December 2026.</p>
+        <h2>Method</h2>
+        <ul>
+          <li>Wedge geometry after the block theory of Goodman and Shi (1985)</li>
+          <li>Mohr-Coulomb shear strength; cohesion only on joints in contact</li>
+          <li>Water pressure per joint, seismic coefficient, support pressure and spot bolts</li>
+          <li>Characteristic mode (factor of safety) and SIA 267 mode (partial factors)</li>
+        </ul>
+        <h2>Limits</h2>
+        <ul>
+          <li>Exactly three plane, persistent joints and a convex cross-section</li>
+          <li>No wedges at the face or at the tunnel end, no prismatic wedges</li>
+          <li>No in-situ stresses and no tensile strength of the joints</li>
+          <li>No pattern bolts and no shotcrete; the anchorage length is not checked</li>
+        </ul>
+        <h2>Compared</h2>
+        <ul>
+          <li>With a commercial program: six cases with circle, rectangle, horseshoe and shaft, with cohesion, water, seismic load, support pressure and a bolt</li>
+          <li>With the same outline, volume, weight and factor of safety agree to the printed digits. RockWedge divides arcs more finely; very small wedges therefore differ by a little over 1 % in volume</li>
+          <li>With hand calculations and with examples from the literature, among them the ramp in Hoek (2007), Practical Rock Engineering</li>
+        </ul>
+        <h2>Open</h2>
+        <ul>
+          <li>The SIA 267 mode is checked by hand calculations, not with another program</li>
+          <li>A single inclined bolt on a sliding wedge could not be reproduced in the other program; the effect of bolts was compared there with pattern bolts</li>
+        </ul>
+        <p>The engineer is responsible for checking the plausibility of the results and for knowing the limits of the method.</p>
+      </article>
+      <article lang="de" data-page-lang="de" hidden>
+        <h1>Methode, Grenzen, Validierung</h1>
+        <p>RockWedge bestimmt die grösstmöglichen Felskeile aus drei Trennflächen am Umfang eines Hohlraums und ihre Sicherheit gegen Fallen und Gleiten. Stand Dezember 2026.</p>
+        <h2>Methode</h2>
+        <ul>
+          <li>Keilgeometrie nach der Blocktheorie von Goodman und Shi (1985)</li>
+          <li>Scherfestigkeit nach Mohr-Coulomb; Kohäsion nur auf Flächen mit Kontakt</li>
+          <li>Wasserdruck je Trennfläche, Erdbeben-Ersatzkraft, Ausbaudruck und Einzelanker</li>
+          <li>Modus charakteristisch (Sicherheitsfaktor) und Modus SIA 267 (Partialfaktoren)</li>
+        </ul>
+        <h2>Grenzen</h2>
+        <ul>
+          <li>Genau drei ebene, durchgehende Trennflächen und ein konvexer Querschnitt</li>
+          <li>Keine Keile an der Ortsbrust oder am Tunnelende, keine prismatischen Keile</li>
+          <li>Keine Primärspannungen und keine Zugfestigkeit der Trennflächen</li>
+          <li>Keine Systemanker und kein Spritzbeton; die Verankerungslänge wird nicht geprüft</li>
+        </ul>
+        <h2>Verglichen</h2>
+        <ul>
+          <li>Mit einem kommerziellen Programm: sechs Fälle mit Kreis, Rechteck, Hufeisen und Schacht, mit Kohäsion, Wasser, Erdbeben, Ausbaudruck und Anker</li>
+          <li>Mit gleichem Umriss stimmen Volumen, Gewicht und Sicherheitsfaktor auf die gedruckten Stellen überein. RockWedge teilt Bögen feiner; dadurch weichen sehr kleine Keile im Volumen um gut 1 % ab</li>
+          <li>Mit Handrechnungen und mit Beispielen aus der Literatur, darunter die Rampe in Hoek (2007), Practical Rock Engineering</li>
+        </ul>
+        <h2>Offen</h2>
+        <ul>
+          <li>Der Modus SIA 267 ist mit Handrechnungen geprüft, nicht mit einem anderen Programm</li>
+          <li>Ein einzelner schräger Anker auf einem gleitenden Keil liess sich im anderen Programm nicht nachstellen; die Ankerwirkung wurde dort mit Systemankern verglichen</li>
+        </ul>
+        <p>Die Ingenieurin oder der Ingenieur prüft die Plausibilität der Ergebnisse und muss die Grenzen des Verfahrens kennen.</p>
+      </article>
+  </main>
+</body>
+</html>

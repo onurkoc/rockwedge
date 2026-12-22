@@ -11,6 +11,7 @@ import { calculate, messageCount, DEBOUNCE_MS, DRAG_INTERVAL_MS } from './lib/ca
 import { createEditSession } from './lib/edit-session.js';
 import { createStash, replaceSection, applyJointsFromLink, placeBolt } from './lib/model-edit.js';
 import { createTabs } from './ui/tabs.js';
+import { createMobileView } from './ui/mobile-view.js';
 import { initSplitter } from './ui/splitter.js';
 import { applyTranslations } from './ui/translate.js';
 import { icon } from './ui/icons.js';
@@ -60,6 +61,7 @@ const state = {
 };
 
 let mainTabs;
+let mobileView; // narrow screens: input, graphic or result
 let inputs;
 let sketch;
 let resultView;
@@ -141,6 +143,10 @@ function renderBadge() {
   badge.textContent = n === 0 ? '' : String(n);
   badge.classList.toggle('is-error', !!state.calc && state.calc.errors.length > 0);
   badge.title = n === 0 ? '' : translate(state.lang, 'ui.tab.resultBadge', { count: n });
+  const view = $('view-badge'); // the same number on the switch of narrow screens
+  view.hidden = badge.hidden;
+  view.textContent = badge.textContent;
+  view.className = badge.className;
 }
 
 function renderResultPanel() {
@@ -365,6 +371,7 @@ function setVisible(code, visible) {
 }
 
 function jumpToField(path) {
+  mobileView.showInput();
   if (inputs.jumpTo(path)) $('inputs').scrollIntoView?.({ block: 'nearest' });
 }
 
@@ -457,6 +464,7 @@ function setModel(model, notice) {
   dragTimer = null;
   if (sketch) sketch.closeEditor();
   mainTabs.select('section'); // after "New" and "Open" the cross-section is shown (SPEC_ETAPPE2A 1.3)
+  mobileView.leaveInput();
   sketch.requestFit(); // and fitted (6.1)
   inputs.reset();
   renderAll();
@@ -689,9 +697,11 @@ mainTabs = createTabs({
   list: $('main-tabs'),
   panels: $('main-panels'),
   onSelect: (id) => {
+    mobileView.tabChanged(id);
     if (id === 'view3d') openView3d();
   },
 });
+mobileView = createMobileView({ layout: $('layout'), list: $('view-switch'), tabs: mainTabs, resultTab: 'result' });
 resultView = createResultView({
   container: $('result'),
   getLang: () => state.lang,
