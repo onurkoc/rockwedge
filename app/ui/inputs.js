@@ -4,7 +4,7 @@
 import { translate } from '../lib/i18n.js';
 import { SECTIONS, countBySection, pathCandidates } from '../lib/paths.js';
 import { formatNumber, formatK, formatCoordinate } from '../lib/numbers.js';
-import { formatAxis } from '../lib/direction.js';
+import { formatAxis, formatJoints } from '../lib/direction.js';
 import { parseArc, formatArc } from '../lib/arc.js';
 import * as E from '../lib/model-edit.js';
 import { h, numberField, numberInput, textField, selectField, selectInput, switchInput, iconButton } from './widgets.js';
@@ -49,6 +49,7 @@ export function createInputs({ root, getModel, getLang, getStash, onEdit, onTemp
       line.hidden = !on;
       line.textContent = texts.join(' ');
     } else if (on) el.title = texts.join('\n');
+    else if (el.dataset.fullText) el.title = el.dataset.fullText; // the tooltip of a field without an error (id of a joint)
     else el.removeAttribute('title');
     if (on) marked.push(el);
   }
@@ -96,6 +97,7 @@ export function createInputs({ root, getModel, getLang, getStash, onEdit, onTemp
     switch (id) {
       case 'axis': return formatAxis(m.axis);
       case 'section': return Array.isArray(m.section) ? t('ui.sum.corners', { n: m.section.length }) : '';
+      case 'joints': return formatJoints(m.joints);
       case 'seismic': return isObject(m.seismic) ? `k = ${formatK(m.seismic.k) || '–'}` : t('ui.sum.off');
       case 'pressure': {
         const p = isObject(m.supports) ? m.supports.pressure : undefined;
@@ -113,6 +115,7 @@ export function createInputs({ root, getModel, getLang, getStash, onEdit, onTemp
   function refreshSummaries() {
     const m = getModel();
     for (const id of SECTIONS) panels[id].info.textContent = summary(id, m);
+    panels.joints.info.title = panels.joints.info.textContent; // may be cut off (SPEC_ETAPPE2A 17 point 2)
   }
 
   /** Partial factors: only in the mode sia, or when an error is in the area (with the note that they apply to sia only). */
@@ -201,18 +204,31 @@ export function createInputs({ root, getModel, getLang, getStash, onEdit, onTemp
     ];
   }
 
+  /** The full id as the tooltip of its field: a long id is cut off there (SPEC_ETAPPE2A 17 point 3). */
+  function setFullText(input) {
+    input.dataset.fullText = input.value;
+    if (input.getAttribute('aria-invalid') === 'true') return; // the tooltip shows the error
+    if (input.value) input.title = input.value;
+    else input.removeAttribute('title');
+  }
+
   function buildJoints() {
     const rows = [0, 1, 2].map((i) => {
       const num = (key, label, optional, placeholder) => cell(numberInput(ctx, {
         path: `joints[${i}].${key}`, ariaLabel: `${label} J${i + 1}`, get: (m) => m.joints?.[i]?.[key], placeholder,
         set: (m, p) => E.setJointNumber(m, i, key, p, optional),
       }));
+      const idInput = h('input', {
+        type: 'text', class: 'cell-text', 'data-path': `joints[${i}].id`, 'aria-label': `${t('ui.f.id')} ${i + 1}`, placeholder: `J${i + 1}`, autocomplete: 'off', spellcheck: 'false',
+        value: getModel().joints?.[i]?.id ?? '',
+        onInput: (e) => {
+          setFullText(e.target);
+          edit((m) => E.setJointId(m, i, e.target.value));
+        },
+      });
+      setFullText(idInput);
       return h('tr', { 'data-path': `joints[${i}]` }, [
-        h('td', {}, [h('input', {
-          type: 'text', class: 'cell-text', 'data-path': `joints[${i}].id`, 'aria-label': `${t('ui.f.id')} ${i + 1}`, placeholder: `J${i + 1}`, autocomplete: 'off', spellcheck: 'false',
-          value: getModel().joints?.[i]?.id ?? '',
-          onInput: (e) => edit((m) => E.setJointId(m, i, e.target.value)),
-        })]),
+        h('td', {}, [idInput]),
         num('dip', t('ui.f.dip'), false), num('dipDirection', t('ui.f.dipDirection'), false), num('friction', t('ui.f.friction'), false),
         num('cohesion', t('ui.f.cohesion'), true, formatNumber(E.DEFAULTS.cohesion)), num('waterPressure', t('ui.f.waterPressure'), true, formatNumber(E.DEFAULTS.waterPressure)),
       ]);
@@ -221,7 +237,7 @@ export function createInputs({ root, getModel, getLang, getStash, onEdit, onTemp
       h('div', { class: 'toolbar-row' }, [
         h('button', { type: 'button', class: 'btn', 'data-action': 'joints-link', onClick: () => onJointsLink() }, [h('span', { text: t('ui.btn.joints') })]),
       ]),
-      h('div', { class: 'table-wrap' }, [h('table', { class: 'compact' }, [
+      h('div', { class: 'table-wrap' }, [h('table', { class: 'compact joints-table' }, [
         h('thead', {}, [h('tr', {}, [h('th', { text: t('ui.f.id'), scope: 'col' }), th(t('ui.f.dip'), '°'), th(t('ui.f.dipDirection'), '°'), th(t('ui.f.friction'), '°'), th(t('ui.f.cohesion'), 'kPa'), th(t('ui.f.waterPressure'), 'kPa')])]),
         h('tbody', {}, rows),
       ])]),

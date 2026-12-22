@@ -2,10 +2,10 @@
 // The functions give data and texts; app/ui/result.js turns them into elements. Numbers stay unrounded here (rounding: numbers.js).
 
 import { translate } from './i18n.js';
-import { wedgeColorVar, CODES } from './colors.js';
+import { wedgeColorVar, CODES, fsClass, muClass, FS_CLASS_TEXTS, MU_CLASS_TEXTS } from './colors.js';
 import { jointId, zoneText, motionText } from './wedge-text.js';
 import { formatDirection, formatTrendPlunge } from './direction.js';
-import { formatPressure } from './numbers.js';
+import { formatPressure, formatFactor } from './numbers.js';
 import { DEFAULTS } from './model-edit.js';
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -80,13 +80,55 @@ export function overviewHead(model, calc) {
   };
 }
 
+/**
+ * The critical wedge (SPEC_ETAPPE2A 17 point 4): the lowest FS (mode characteristic) or the largest utilisation (mode sia, null = infinite is
+ * the largest) of the wedges in motion that are not below the minimum volume. The box "visible" has no influence.
+ *   { code, kind: 'fs' | 'sia', value, infinite, ok, zone, statics, others }  others: number of further wedges with the same (unrounded) value;
+ *   the first in the order of the codes is taken. { code: null } when no wedge moves, null without a result.
+ */
+export function criticalWedge(calc) {
+  const result = resultOf(calc);
+  if (!result) return null;
+  // the larger, the more critical
+  const rank = ({ statics: st }) => (st.sia ? st.sia.utilisation ?? Infinity : -st.FS);
+  const moving = CODES.map((code) => result.pyramids.find((p) => p.code === code)).filter((p) => p && isDrawable(p) && p.statics.mode !== 'stable');
+  if (moving.length === 0) return { code: null };
+  const top = Math.max(...moving.map(rank));
+  const same = moving.filter((p) => rank(p) === top);
+  const { code, zone, statics } = same[0];
+  const sia = statics.sia;
+  return { code, kind: sia ? 'sia' : 'fs', value: sia ? sia.utilisation : statics.FS, infinite: !!sia && sia.utilisation === null, ok: sia ? sia.ok : null, zone, statics, others: same.length - 1 };
+}
+
+/** Texts of the line for criticalWedge: { label, before, wedge, after }; `wedge` is the part that selects the wedge ("" when no wedge moves). */
+export function criticalWedgeText(model, critical, lang) {
+  const t = (key, params) => translate(lang, key, params);
+  const sia = critical.code === null ? overviewHead(model, null).mode === 'sia' : critical.kind === 'sia';
+  const label = t(sia ? 'ui.res.head.maxMu' : 'ui.res.head.minFs');
+  if (critical.code === null) return { label, before: t('ui.res.head.noMotion'), wedge: '', after: '' };
+  const value = critical.infinite ? '∞' : formatFactor(critical.value);
+  return {
+    label,
+    before: `${value}${sia ? `, ${t(critical.ok ? 'ui.fulfilled' : 'ui.notFulfilled')}` : ''} `,
+    wedge: `(${t('ui.res.head.criticalWedge', { code: critical.code, zone: zoneText(lang, critical.zone), motion: motionText(lang, model, critical.statics) })})`, // with the brackets: no line break before the last one
+    after: critical.others > 0 ? ` ${t('ui.res.head.others', { n: critical.others })}` : '',
+  };
+}
+
+/** Colour mark of FS or utilisation (SPEC_ETAPPE2A 17 point 5): { colorVar, text } of the class of 6.3, null for a stable wedge. */
+function safetyMark(st) {
+  if (st.mode === 'stable') return null;
+  const text = st.sia ? `μ ${MU_CLASS_TEXTS[muClass(st.sia.utilisation) - 1]}` : `FS ${FS_CLASS_TEXTS[fsClass(st.FS) - 1]}`;
+  return { colorVar: wedgeColorVar('', st, 'fs'), text };
+}
+
 /** IDs of the bolts that act with a force > 0 in the wedge. */
 export const effectiveBoltIds = (statics) => (statics && Array.isArray(statics.bolts) ? statics.bolts.filter((b) => b.effective && b.force > 0).map((b) => b.id) : []);
 
 /**
  * The eight rows of the table, in the order of the codes.
  *   { code, kind: 'wedge' | 'unbounded' | 'none', belowMinimum, selectable, drawable, visible, colorVar,
- *     zone, volume, weight, motion, mode, safety: { value: number | null | undefined, infinite, ok, stable }, bolts: [ids],
+ *     zone, volume, weight, motion, mode, safety: { value: number | null | undefined, infinite, ok, stable }, mark: see safetyMark, bolts: [ids],
  *     requiredPressure: { state, p } | null (null in mode characteristic: no column) }
  * `hidden`: Set of codes switched off; colorMode 'code' | 'fs'. Without a result: [].
  */
@@ -117,6 +159,7 @@ export function pyramidRows(model, calc, { hidden = new Set(), colorMode = 'code
       safety: sia
         ? { kind: 'sia', value: sia.utilisation, infinite: sia.utilisation === null, ok: sia.ok, stable: false }
         : { kind: 'fs', value: st.FS, infinite: false, ok: null, stable: st.mode === 'stable' || st.FS === null },
+      mark: safetyMark(st),
       bolts: effectiveBoltIds(st),
       requiredPressure: pressureOf(st.requiredPressure),
     };

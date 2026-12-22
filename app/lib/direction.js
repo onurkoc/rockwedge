@@ -44,3 +44,9 @@ export function formatDirection(w) {
 export function formatAxis(axis) {
   return axis && typeof axis === 'object' && typeof axis.trend === 'number' && typeof axis.plunge === 'number' ? formatTrendPlunge(axis.trend, axis.plunge) : '';
 }
+
+/** Summary of the joints of a model as dip direction / dip ("030/65 · 150/70 · 270/40"); "–" for a joint with a value that is not a number (SPEC_ETAPPE2A 17 point 2). */
+export function formatJoints(joints) {
+  if (!Array.isArray(joints)) return '';
+  return joints.map((j) => (j && typeof j === 'object' && formatTrendPlunge(j.dipDirection, j.dip)) || '–').join(' · ');
+}

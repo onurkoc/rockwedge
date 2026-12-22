@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { OrbitControls } from '../lib/three/OrbitControls.js';
 import { translate } from '../lib/i18n.js';
 import { buildScene, viewSetup, edgePrisms, dashChains, explosionOffset, explosionDistance, boltsNoneHint, VIEWS } from '../lib/scene-data.js';
+import { turnCamera, choosePivot } from '../lib/orbit.js';
 import { wedgeColorVar } from '../lib/colors.js';
 import { resultOf } from '../lib/result-view.js';
 import { h } from './widgets.js';
@@ -18,7 +19,9 @@ import { PNG_SCALE } from '../lib/svg-export.js';
 const FOV = 35; // degrees (4)
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const AXES_SIZE = 120; // px of the axes cross (SPEC_ETAPPE2B 12.2)
-const ROTATE_SPEED = 0.6; // rotation speed of OrbitControls (default 1), SPEC_ETAPPE2B 12.3
+const ROTATE_SPEED = 0.6; // of a full turn for a drag over the height of the drawing area, SPEC_ETAPPE2B 12.3
+const DAMPING = 0.12; // part of the remaining movement that is done per picture (rotation and panning)
+const TURN_END = 1e-5; // rad: a smaller remaining rotation is over
 const CLICK_PX = 4; // a movement below this many pixels is a click, not a rotation
 
 const v3 = (p) => new THREE.Vector3(p[0], p[1], p[2]);
@@ -100,6 +103,8 @@ export function createView3d({ container, getLang, onSelect, onColorMode, onExpo
   let camera = ortho;
   let controls = null;
   const target = new THREE.Vector3();
+  const pivot = new THREE.Vector3(); // the point of the last rotation (SPEC_ETAPPE2B 16 point 2)
+  const turn = { azimuth: 0, polar: 0 }; // rotation that is still to be done (damping)
 
   // ---------- DOM ----------
 
@@ -335,62 +340,63 @@ export function createView3d({ container, getLang, onSelect, onColorMode, onExpo
     controls.target.copy(target);
     controls.minDistance = 0.02 * radius;
     controls.maxDistance = 40 * radius;
-    // SPEC_ETAPPE2B 12.3: calmer (damping, slower rotation); 13.1 turntable: left/right turns about the vertical (+z),
-    // up/down tilts between the plan (polar angle 0) and the side view (90 degrees), never below the horizontal
+    // SPEC_ETAPPE2B 16: the controls pan (left button, two fingers) and zoom (wheel, to the pointer). They could turn only about the centre
+    // of the screen, so the rotation is done here (turnCamera), with the right button, Shift + left button or one finger.
+    controls.enableRotate = false;
+    controls.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: null };
+    controls.touches = { ONE: null, TWO: THREE.TOUCH.DOLLY_PAN };
+    controls.zoomToCursor = true;
     controls.enableDamping = true;
-    controls.dampingFactor = 0.12;
-    controls.rotateSpeed = ROTATE_SPEED;
+    controls.dampingFactor = DAMPING;
     controls.minPolarAngle = 0;
     controls.maxPolarAngle = Math.PI / 2;
     controls.addEventListener('change', () => {
       target.copy(controls.target);
       requestRender();
     });
-    // the pivot is shown as a small dot while the view is turned
-    controls.addEventListener('start', () => { pivotEl.classList.add('is-on'); requestRender(); });
-    controls.addEventListener('end', () => { pivotEl.classList.remove('is-on'); requestRender(); });
     controls.update();
   }
 
+  function stopTurn() {
+    turn.azimuth = 0;
+    turn.polar = 0;
+  }
+
   /**
-   * SPEC_ETAPPE2B 13.1: a fixed view may have another "up" (axis view, plan) or lie below the horizontal (steep axis, shaft). At the next
-   * drag the turntable applies again: +z is up (OrbitControls takes the orbit axis from camera.up when it is created), and the
-   * polar limit of the controls brings the camera back above the horizontal.
+   * One step of the rotation about the pivot (SPEC_ETAPPE2B 16 point 4). A fixed view may have another "up" (axis view, plan) or lie below the
+   * horizontal (steep axis, shaft): with the first step +z is up again and the camera is between the limits of the turntable.
    */
-  function ensureTurntable() {
-    if (camera.up.x === 0 && camera.up.y === 0 && camera.up.z === 1) return;
+  function turnStep() {
+    if (Math.abs(turn.azimuth) < TURN_END && Math.abs(turn.polar) < TURN_END) {
+      stopTurn();
+      return;
+    }
+    camera.updateMatrixWorld();
+    const e = camera.matrixWorld.elements;
+    const next = turnCamera({ position: camera.position.toArray(), dir: [-e[8], -e[9], -e[10]], up: [e[4], e[5], e[6]] }, pivot.toArray(), turn.azimuth * DAMPING, turn.polar * DAMPING);
+    turn.azimuth *= 1 - DAMPING;
+    turn.polar *= 1 - DAMPING;
+    const dir = v3(next.dir);
+    camera.position.fromArray(next.position);
+    // the target of the controls stays on the axis of the view, at the depth of the middle of the tube: the picture does not depend on it
+    const depth = v3(sceneData.center).sub(camera.position).dot(dir);
+    let distance = camera.position.distanceTo(target);
+    if (camera === ortho) {
+      camera.position.addScaledVector(dir, depth - 4 * radius); // parallel projection: only the clipping planes notice this
+      distance = 4 * radius;
+    } else if (depth > controls.minDistance && depth < controls.maxDistance) distance = depth;
+    target.copy(camera.position).addScaledVector(dir, distance);
+    const otherUp = camera.up.x !== 0 || camera.up.y !== 0 || camera.up.z !== 1;
     camera.up.set(0, 0, 1);
-    rebuildControls();
-  }
-  // capture phase on the canvas: before the handler of the controls
-  canvasEl.addEventListener('pointerdown', ensureTurntable, true);
-
-  /**
-   * New pivot (SPEC_ETAPPE2B 12.3): the point moves to the centre of the view; direction and distance of the camera stay.
-   * @param {THREE.Vector3} p
-   */
-  function pivotTo(p) {
-    camera.position.add(p.clone().sub(target));
-    target.copy(p);
-    controls.target.copy(p);
-    controls.update();
+    if (otherUp) rebuildControls(); // OrbitControls takes the axis from camera.up when it is created
+    else controls.target.copy(target);
+    camera.lookAt(target);
     requestRender();
-  }
-
-  /** Centre of the corners of a wedge (with its explosion offset), or null. */
-  function wedgeCentre(code) {
-    const o = wedgeObjs.get(code);
-    if (!o) return null;
-    const seen = new Map();
-    for (const tri of o.data.triangles) for (const p of tri) seen.set(p.map((x) => x.toFixed(6)).join(','), p);
-    if (seen.size === 0) return null;
-    const c = new THREE.Vector3();
-    for (const p of seen.values()) c.add(v3(p));
-    return c.divideScalar(seen.size).add(o.group.position);
   }
 
   /** Put the camera: looking along `dir` at `tgt`, `up` up on the screen, `height` m visible at the target. */
   function setPose(dir, up, tgt, height) {
+    stopTurn();
     target.copy(tgt);
     camera.up.copy(up);
     if (camera === ortho) {
@@ -489,7 +495,8 @@ export function createView3d({ container, getLang, onSelect, onColorMode, onExpo
   function renderNow() {
     needsRender = false;
     if (size.width <= 0 || size.height <= 0) return;
-    if (controls) controls.update(); // damping: goes on by itself until the movement has died out
+    if (controls) controls.update(); // damping of the panning: goes on by itself until the movement has died out
+    if (controls && sceneData) turnStep(); // likewise for the rotation
     camera.updateMatrixWorld();
     keyLight.position.copy(camera.position);
     keyLight.target.position.copy(target);
@@ -504,7 +511,8 @@ export function createView3d({ container, getLang, onSelect, onColorMode, onExpo
       if (visible) l.el.style.transform = `translate(${((tmp.x + 1) / 2) * size.width}px, ${((1 - tmp.y) / 2) * size.height}px) translate(6px, -50%)`;
     }
     // pivot dot
-    tmp.copy(target).project(camera);
+    tmp.copy(pivot).project(camera);
+    pivotEl.style.visibility = Math.abs(tmp.x) <= 1 && Math.abs(tmp.y) <= 1 && tmp.z > -1 && tmp.z < 1 ? '' : 'hidden'; // e.g. the middle of the tube outside the picture
     pivotEl.style.transform = `translate(${((tmp.x + 1) / 2) * size.width}px, ${((1 - tmp.y) / 2) * size.height}px) translate(-50%, -50%)`;
     drawAxes();
   }
@@ -575,35 +583,93 @@ export function createView3d({ container, getLang, onSelect, onColorMode, onExpo
     setSize(r.width, r.height);
   }).observe(canvas);
 
-  // ---------- click selects a wedge ----------
+  // ---------- mouse and fingers (SPEC_ETAPPE2B 16) ----------
 
   const raycaster = new THREE.Raycaster();
-  let down = null;
+  /** The front hit on one of the objects under the pointer, or undefined. */
+  function hitAt(e, objects) {
+    const rect = canvasEl.getBoundingClientRect();
+    camera.updateMatrixWorld();
+    scene.updateMatrixWorld();
+    raycaster.setFromCamera(new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1), camera);
+    return raycaster.intersectObjects(objects, false)[0];
+  }
+  const wedgeMeshes = () => [...wedgeObjs.values()].map((o) => o.mesh);
+
+  const pointers = new Set(); // pressed mouse button or fingers
+  let drag = null; // rotation: { id, button, x, y, on }; on: moved by more than a click
+  let down = null; // press that may become a click on a wedge
+  let menuUntil = 0; // no context menu until this time: it comes after the right button was released, also outside the drawing area
+
+  function endDrag() {
+    if (drag && drag.button === 2) menuUntil = performance.now() + 300;
+    drag = null;
+    pivotEl.classList.remove('is-on');
+  }
+
+  // capture phase: before the handler of the controls
   canvasEl.addEventListener('pointerdown', (e) => {
-    if (e.button === 0) down = { x: e.clientX, y: e.clientY };
+    if (e.isPrimary) pointers.clear(); // the mouse or the first finger: a release that was never reported does not count
+    if (pointers.size === 0) {
+      // a new press ends the movement that is dying out: rotation and panning
+      stopTurn();
+      rebuildControls();
+    }
+    pointers.add(e.pointerId);
+    if (pointers.size > 1) { // the second finger: the controls pan and zoom
+      endDrag();
+      stopTurn();
+      down = null;
+      return;
+    }
+    down = e.button === 0 ? { x: e.clientX, y: e.clientY } : null;
+    if (!sceneData || !(e.pointerType === 'touch' || e.button === 2 || (e.button === 0 && e.shiftKey))) return;
+    // the pivot is chosen once, where the button was pressed
+    const wedge = hitAt(e, wedgeMeshes());
+    const tube = tubeMesh ? hitAt(e, [tubeMesh]) : null;
+    const p = choosePivot({ wedge: wedge ? wedge.point.toArray() : null, tube: tube ? tube.point.toArray() : null, tubeMode, center: sceneData.center });
+    pivot.fromArray(p);
+    drag = { id: e.pointerId, button: e.button, x: e.clientX, y: e.clientY, on: false };
+  }, true);
+
+  canvasEl.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id || !sceneData) return;
+    if (!drag.on) {
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < CLICK_PX) return; // still a click
+      drag.on = true;
+      pivotEl.classList.add('is-on');
+    } else {
+      const k = (2 * Math.PI * ROTATE_SPEED) / canvasEl.clientHeight;
+      turn.azimuth -= k * (e.clientX - drag.x);
+      turn.polar -= k * (e.clientY - drag.y);
+    }
+    drag.x = e.clientX;
+    drag.y = e.clientY;
+    requestRender();
   });
+
+  const release = (e) => {
+    pointers.delete(e.pointerId);
+    if (drag && e.pointerId === drag.id) endDrag();
+  };
   canvasEl.addEventListener('pointerup', (e) => {
     const d = down;
     down = null;
+    release(e);
     if (!d || e.button !== 0 || Math.hypot(e.clientX - d.x, e.clientY - d.y) >= CLICK_PX || !sceneData) return;
-    const rect = canvasEl.getBoundingClientRect();
-    raycaster.setFromCamera(new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1), camera);
-    scene.updateMatrixWorld();
-    const hit = raycaster.intersectObjects([...wedgeObjs.values()].map((o) => o.mesh), false)[0];
+    const hit = hitAt(e, wedgeMeshes());
     if (hit && onSelect) onSelect(hit.object.userData.code);
   });
-
-  // double click on a wedge or the tube: the pivot goes to the point that was hit (SPEC_ETAPPE2B 12.3)
-  canvasEl.addEventListener('dblclick', (e) => {
-    if (!sceneData || e.button !== 0) return;
-    const rect = canvasEl.getBoundingClientRect();
-    raycaster.setFromCamera(new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1), camera);
-    scene.updateMatrixWorld();
-    const objs = [...wedgeObjs.values()].map((o) => o.mesh);
-    if (tubeMesh && tubeMesh.visible) objs.push(tubeMesh);
-    const hit = raycaster.intersectObjects(objs, false)[0];
-    if (hit) pivotTo(hit.point);
+  canvasEl.addEventListener('pointercancel', (e) => {
+    down = null;
+    release(e);
   });
+
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  const noMenu = (e) => {
+    if (drag || performance.now() < menuUntil) e.preventDefault();
+  };
+  document.addEventListener('contextmenu', noMenu, true);
 
   // ---------- full screen ----------
 
@@ -740,6 +806,7 @@ export function createView3d({ container, getLang, onSelect, onColorMode, onExpo
   /** Free the WebGL context (a view that was made only for a picture of the result document). */
   function dispose() {
     if (controls) controls.dispose();
+    document.removeEventListener('contextmenu', noMenu, true);
     renderer.dispose();
     renderer.forceContextLoss();
     clearScene();
@@ -848,7 +915,6 @@ export function createView3d({ container, getLang, onSelect, onColorMode, onExpo
       model = next.model;
       const nextCalc = next.calc;
       hidden = next.hidden;
-      const selectionChanged = next.selected !== selected;
       selected = next.selected;
       const changedColor = colorMode !== next.colorMode;
       colorMode = next.colorMode;
@@ -865,11 +931,6 @@ export function createView3d({ container, getLang, onSelect, onColorMode, onExpo
           pendingFit = false;
           setView('iso');
         }
-      }
-      // the choice of a wedge (click, table) puts the pivot into the centre of its corners
-      if (selectionChanged && selected && !pendingFit) {
-        const c = wedgeCentre(selected);
-        if (c) pivotTo(c);
       }
       applyAppearance();
     },
@@ -894,6 +955,7 @@ export function createView3d({ container, getLang, onSelect, onColorMode, onExpo
       return {
         projection, tubeMode, explosion, pendingFit, size,
         camera: { position: camera.position.toArray(), up: camera.up.toArray(), zoom: camera.zoom, target: target.toArray() },
+        pivot: pivot.toArray(),
         memory: { ...renderer.info.memory },
         wedges: [...wedgeObjs.keys()],
         selected,

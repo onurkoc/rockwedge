@@ -4,7 +4,7 @@
 // What is shown is decided in lib/result-view.js; this file turns it into elements.
 
 import { translate } from '../lib/i18n.js';
-import { resultOf, overviewHead, pyramidRows, wedgeDetail, messageLists, boltRows, requiredPressureText } from '../lib/result-view.js';
+import { resultOf, overviewHead, criticalWedge, criticalWedgeText, pyramidRows, wedgeDetail, messageLists, boltRows, requiredPressureText } from '../lib/result-view.js';
 import { formatCoordinate, formatVolume, formatArea, formatForce, formatFactor, formatEta, formatPressure } from '../lib/numbers.js';
 import { createTabs } from './tabs.js';
 import { createHelpTip } from './help-tip.js';
@@ -81,6 +81,26 @@ export function createResultView({ container, getLang, onJump, onToggleVisible, 
     return { head, rows };
   }
 
+  const swatchOf = (colorVar, props = {}) => {
+    const el = h('span', { class: 'swatch', 'aria-hidden': 'true', ...props });
+    el.style.background = `var(${colorVar})`;
+    return el;
+  };
+
+  /** Line of the critical wedge in the head (SPEC_ETAPPE2A 17 point 4); the wedge is a button that selects it like its row. */
+  function criticalNodes(model, calc) {
+    const critical = criticalWedge(calc);
+    const text = criticalWedgeText(model, critical, getLang());
+    const button = critical.code === null ? null : h('button', {
+      type: 'button', class: 'link-button', 'data-critical': critical.code, text: text.wedge,
+      onClick: () => {
+        onSelect(critical.code);
+        overview.querySelector('[data-critical]')?.focus(); // the overview was drawn again: keep the focus for the keyboard
+      },
+    });
+    return [h('dt', { text: text.label }), h('dd', { 'data-critical-line': '' }, [text.before, button, text.after])];
+  }
+
   function pyramidTr(r, selected) {
     if (r.kind !== 'wedge') {
       return h('tr', { class: 'is-muted', 'data-code': r.code }, [
@@ -88,14 +108,15 @@ export function createResultView({ container, getLang, onJump, onToggleVisible, 
         h('td', { colspan: r.pressureColumn ? '7' : '6', text: t(r.kind === 'unbounded' ? 'ui.res.unbounded' : 'ui.res.none') }),
       ]);
     }
+    const mark = r.mark ? swatchOf(r.mark.colorVar, { class: 'swatch safety-mark', title: r.mark.text }) : null;
     let fsCell;
     if (r.safety.kind === 'sia') {
       fsCell = h('td', { class: 'num' }, [
-        h('span', { text: r.safety.infinite ? '∞' : formatFactor(r.safety.value) }), ' ',
+        mark, h('span', { text: r.safety.infinite ? '∞' : formatFactor(r.safety.value) }), ' ',
         h('span', { class: r.safety.ok ? 'verdict-ok' : 'verdict-bad', text: t(r.safety.ok ? 'ui.fulfilled' : 'ui.notFulfilled') }),
       ]);
       if (r.safety.stable) fsCell = h('td', { class: 'num', text: dash });
-    } else fsCell = h('td', { class: 'num', text: r.safety.stable ? dash : formatFactor(r.safety.value) });
+    } else fsCell = h('td', { class: 'num' }, [mark, r.safety.stable ? dash : formatFactor(r.safety.value)]);
     // stable wedge in mode sia: no check, sia is null (the row then shows the FS column as "–")
     let visibleCell;
     if (r.belowMinimum) visibleCell = h('td', { class: 'below-min', text: t('ui.res.belowMin') });
@@ -103,14 +124,13 @@ export function createResultView({ container, getLang, onJump, onToggleVisible, 
       const box = h('input', { type: 'checkbox', 'data-visible': r.code, 'aria-label': t('ui.res.visibleBox', { code: r.code }) });
       box.checked = r.visible;
       box.addEventListener('change', () => onToggleVisible(r.code, box.checked));
-      box.addEventListener('click', (e) => e.stopPropagation());
-      visibleCell = h('td', {}, [box]);
+      const target = h('label', { class: 'visible-box' }, [box]); // larger area for the click than the box
+      target.addEventListener('click', (e) => e.stopPropagation());
+      visibleCell = h('td', {}, [target]);
     }
-    const swatch = h('span', { class: 'swatch', 'aria-hidden': 'true' });
-    swatch.style.background = `var(${r.colorVar})`;
     const tr = h('tr', { class: `is-wedge${r.belowMinimum ? ' is-below-min' : ''}${selected === r.code ? ' is-selected' : ''}`, 'data-code': r.code, tabindex: '0', 'aria-selected': String(selected === r.code) }, [
       visibleCell,
-      h('td', {}, [swatch]),
+      h('td', {}, [swatchOf(r.colorVar)]),
       h('th', { scope: 'row', class: 'code-cell num', text: r.code }),
       h('td', { text: r.zone }),
       h('td', { class: 'num', text: formatVolume(r.volume) }),
@@ -259,6 +279,7 @@ export function createResultView({ container, getLang, onJump, onToggleVisible, 
         h('dt', { text: t('ui.res.head.mode') }), h('dd', { text: t(sia ? 'ui.f.sia' : 'ui.f.characteristic') }),
         h('dt', { text: t('ui.res.head.axis') }), h('dd', { class: 'num', text: head.axis || dash }),
         h('dt', { text: t('ui.res.head.wedges') }), h('dd', { text: t('ui.res.head.counts', { wedges: sm.wedges, small: sm.belowMinimum, unbounded: sm.unbounded, none: sm.none }) }),
+        ...criticalNodes(model, calc),
         ...(head.requiredPressure ? [h('dt', { text: t('ui.res.preq') }), h('dd', { class: 'num', 'data-preq-head': head.requiredPressure.state, text: requiredPressureText(head.requiredPressure, t) })] : []),
       ]));
       nodes.push(h('p', { class: 'notice notice-info', 'data-predesign': '', text: t('APP_PREDESIGN') }));

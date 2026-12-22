@@ -492,6 +492,15 @@ table.compact td input.is-invalid { border-color: var(--color-error); background
 table.compact td.actions { display: flex; align-items: center; gap: var(--space-1); }
 table.compact td.muted { color: var(--color-text-disabled); text-align: center; }
 .bolts-table td input { min-width: 3.6rem; }
+/* joints: all six columns fit at the default width of the input, the unit may go to a second line (SPEC_ETAPPE2A 17 point 3) */
+table.joints-table { min-width: 19rem; table-layout: fixed; }
+table.joints-table thead th { padding: var(--space-1); white-space: normal; }
+table.joints-table th:nth-child(1) { width: 13%; }
+table.joints-table th:nth-child(2) { width: 15%; }
+table.joints-table th:nth-child(3) { width: 25%; }
+table.joints-table th:nth-child(4) { width: 14%; }
+table.joints-table th:nth-child(5) { width: 16%; }
+table.joints-table td input, table.joints-table td input.cell-text { min-width: 0; }
 
 .btn-icon { min-width: var(--control-height); padding: 0; }
 .btn-icon .icon { margin: 0; }
@@ -807,6 +816,10 @@ dialog.opt-dialog { max-width: min(46rem, calc(100vw - 2 * var(--space-4))); }
 .result-table td, .result-table th { vertical-align: middle; }
 .code-cell { font-weight: 600; color: var(--color-text); }
 .result-table .swatch { display: inline-block; vertical-align: middle; }
+.result-table .safety-mark { width: 10px; height: 10px; margin-right: var(--space-2); }
+.result-table .visible-box { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; cursor: pointer; }
+.result-table td .visible-box input { width: 16px; min-width: 0; height: 16px; margin: 0; padding: 0; accent-color: var(--color-accent); }
+.link-button { padding: 0; border: 0; background: transparent; color: var(--color-accent); font: inherit; text-align: left; text-decoration: underline; cursor: pointer; }
 .below-min { color: var(--color-text-muted); font-size: var(--font-size-s); white-space: nowrap; }
 .verdict-ok { color: var(--color-ok); font-weight: 600; }
 .verdict-bad { color: var(--color-error); font-weight: 600; }
