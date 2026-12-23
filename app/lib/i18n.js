@@ -38,6 +38,7 @@ export const MESSAGES = {
     'ui.links.label': 'Links',
     'ui.links.apps': 'Alle Apps',
     'ui.links.validation': 'Methode und Validierung',
+    'ui.links.privacy': 'Datenschutz',
     'ui.resize': 'Breite der Eingabe verstellen',
 
     // --- right: tabs ---
@@ -523,6 +524,7 @@ export const MESSAGES = {
     'ui.links.label': 'Links',
     'ui.links.apps': 'All apps',
     'ui.links.validation': 'Method and validation',
+    'ui.links.privacy': 'Privacy',
     'ui.resize': 'Resize the input panel',
 
     // --- right: tabs ---

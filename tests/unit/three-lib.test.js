@@ -45,6 +45,7 @@ test('U13 LICENSE is MIT; the library files are not edited (their imports are th
 const PAGE_ADDRESSES = [
   'https://cv.onurkoc.net',
   'https://apps.onurkoc.net',
+  'https://apps.onurkoc.net/privacy',
   'https://www.linkedin.com/in/onur-koc-2ba17020/',
   'https://github.com/onurkoc/rockwedge/issues',
   'https://rockwedge.onurkoc.net/app/',

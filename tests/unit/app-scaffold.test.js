@@ -41,6 +41,7 @@ test('app: the folders and files of SPEC_ETAPPE2A 2 exist', () => {
 const PAGE_ADDRESSES = [
   'https://cv.onurkoc.net',
   'https://apps.onurkoc.net',
+  'https://apps.onurkoc.net/privacy',
   'https://www.linkedin.com/in/onur-koc-2ba17020/',
   'https://github.com/onurkoc/rockwedge/issues',
   'https://rockwedge.onurkoc.net/app/og.png',
